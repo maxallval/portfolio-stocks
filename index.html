@@ -54,8 +54,7 @@ main{padding-block:24px 72px}
 .big{font-size:clamp(40px,11vw,52px);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:4px 0 2px}
 .gain .i{vertical-align:-4px;margin-right:6px}.gain{font-weight:600;min-height:24px}.gain span{color:var(--mut);font-weight:400}
 #ch{display:block;width:100%;height:clamp(260px,68vw,380px);touch-action:pan-y;margin-top:16px;cursor:crosshair}
-#ch text{font:13px Inter,sans-serif;fill:var(--mut)}
-#cap{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
+#cap{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px}
 #cap i{display:inline-block;width:16px;border-top:3px solid var(--acc);vertical-align:middle;margin-right:6px}#cap i.sp{border-color:var(--pink)}#cap i.in{border-top:2px dashed var(--mut)}
 .yr{display:flex;gap:4px;overflow-x:auto;margin:16px 0 0;padding:4px;background:var(--soft);border-radius:10px}
 .yr button{flex:1 0 auto;min-height:44px;padding:0 12px;border-radius:8px;border:0;background:none;font-weight:500;color:var(--mut)}
@@ -86,6 +85,7 @@ td{text-align:right;padding:14px 0;border-bottom:1px solid var(--line)}th:first-
 body:not(.empty) #emp,body.empty .grid,body.empty .foot{display:none}
 .foot{margin-top:40px}
 @media(max-width:480px){#ref span,#key span{display:none}#ref,#key{width:44px;padding:0}}
+@media(max-width:939px){#ch{width:calc(100% + 2*max(16px,4vw));margin-inline:calc(-1*max(16px,4vw))}}
 @media(min-width:940px){.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:64px;align-items:start}.hero{position:sticky;top:88px}.tabs{margin-top:0}}
 </style>
 <main class="w">
@@ -302,14 +302,9 @@ function draw(){
   const bb=cur?cur.base:buy;per.b=bb>0?(pts.at(-1).b-(cur?cur.v0+cur.add:lz.net))/bb:null;
   const W=$('ch').clientWidth,H=$('ch').clientHeight;if(!W)return;
   const vals=pts.flatMap(p=>[p.v,p.net,p.b]),hi0=Math.max(...vals),lo0=Math.min(...vals),pad=(hi0-lo0)*.05||Math.max(1,hi0*.05),lo=Math.max(Math.min(0,lo0),lo0-pad),hi=hi0+pad;
-  const ml=2,mr=8,mt=10,mb=28;
+  const ml=0,mr=0,mt=10,mb=0;
   const sp=xf(e)-xf(s),X=d=>ml+(sp>0?(xf(d)-xf(s))/sp:.5)*(W-ml-mr),Yy=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb);
   let o='';
-  const mk=[];
-  if(cur){let[y,m]=nd(s).split('-').map(Number);for(let i=0;i<14;i++,m++){if(m>12){m=1;y++}const d=dn(y+'-'+String(m).padStart(2,'0')+'-01');if(d>=s&&d<=e)mk.push([d,new Date(y,m-1,1).toLocaleDateString('fr-CA',{month:'short'})])}}
-  else for(const y of Y)if(y.start)mk.push([y.s,'janv. '+y.y]);
-  if(mk.length<2){const f=d=>new Date(nd(d)+'T12:00').toLocaleDateString('fr-CA',{day:'numeric',month:'short'});mk.length=0;mk.push([s,f(s)]);if(e>s)mk.push([e,f(e)])}
-  let lx=-99;for(const[d,t]of mk){const x=X(d),w=t.length*3.7,cx=Math.min(Math.max(x,ml+w),W-mr-w);if(!cur&&Y.length>1)o+=`<line x1="${x}" x2="${x}" y1="${mt}" y2="${H-mb}" stroke="var(--line)"/>`;if(cx-w<lx+8)continue;o+=`<text x="${cx}" y="${H-7}" text-anchor="middle">${esc(t)}</text>`;lx=cx+w}
   /* Courbe monotone : passe par chaque point sans dépasser les vraies valeurs */
   const curve=k=>{const Q=[];for(const p of pts){const x=X(p.d),y=Yy(p[k]);if(Q.length&&x-Q.at(-1)[0]<.01)Q.at(-1)[1]=y;else Q.push([x,y])}
     const n=Q.length,h=[],m=[],t=[];for(let i=0;i<n-1;i++){h[i]=Q[i+1][0]-Q[i][0];m[i]=(Q[i+1][1]-Q[i][1])/h[i]}
@@ -323,7 +318,7 @@ function draw(){
 }
 function mark(p){
   if(!G||!p)return;const g=$('cu'),x=G.X(p.d);g.children[0].setAttribute('x1',x);g.children[0].setAttribute('x2',x);g.children[1].setAttribute('cx',x);g.children[1].setAttribute('cy',G.Yy(p.v));
-  const h=G.hv!=null,q=G.per;$('spl').lastChild.textContent='S&P 500 '+(h?money(p.b):q.b==null?'':pct(q.b));$('lbl').textContent=h?df(nd(Math.ceil(p.d)))+(p.d%1?' à l’ouverture':''):'Valeur totale';$('val').textContent=money(h?p.v:tot);
+  const h=G.hv!=null,q=G.per;g.style.display=h?'':'none';$('spl').lastChild.textContent='S&P 500 '+(h?money(p.b):q.b==null?'':pct(q.b));$('lbl').textContent=h?df(nd(Math.ceil(p.d)))+(p.d%1?' à l’ouverture':''):'Valeur totale';$('val').textContent=money(h?p.v:tot);
   $('gain').className='gain n '+(h?'':q.g<0?'dn':'up');$('gain').innerHTML=h?'<span>Investi '+esc(money(p.net))+'</span>':ic(q.g<0?'trending_down':'trending_up')+esc(sg(q.g))+(q.r==null?'':' ('+esc(pct(q.r))+')')+' <span>'+q.t+'</span>'
 }
 function hover(x){G.hv=x;mark(G.pts.reduce((a,b)=>Math.abs(G.X(b.d)-x)<Math.abs(G.X(a.d)-x)?b:a))}
