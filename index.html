@@ -302,9 +302,9 @@ function draw(){
   const bb=cur?cur.base:buy;per.b=bb>0?(pts.at(-1).b-(cur?cur.v0+cur.add:lz.net))/bb:null;
   const W=$('ch').clientWidth,H=$('ch').clientHeight;if(!W)return;
   const vals=pts.flatMap(p=>[p.v,p.net,p.b]),hi0=Math.max(...vals),lo0=Math.min(...vals),pad=(hi0-lo0)*.05||Math.max(1,hi0*.05),lo=Math.max(Math.min(0,lo0),lo0-pad),hi=hi0+pad;
-  const lab=v=>v.toLocaleString('fr-CA',{maximumFractionDigits:hi-lo<8?1:0})+' $',ml=Math.max(lab(lo).length,lab(hi).length)*7.5+10,mr=12,mt=10,mb=28;
+  const ml=2,mr=8,mt=10,mb=28;
   const sp=xf(e)-xf(s),X=d=>ml+(sp>0?(xf(d)-xf(s))/sp:.5)*(W-ml-mr),Yy=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb);
-  let o='';for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3;o+=`<line x1="${ml}" x2="${W-mr}" y1="${Yy(v)}" y2="${Yy(v)}" stroke="var(--line)"/><text x="${ml-8}" y="${Yy(v)+4}" text-anchor="end">${esc(lab(v))}</text>`}
+  let o='';
   const mk=[];
   if(cur){let[y,m]=nd(s).split('-').map(Number);for(let i=0;i<14;i++,m++){if(m>12){m=1;y++}const d=dn(y+'-'+String(m).padStart(2,'0')+'-01');if(d>=s&&d<=e)mk.push([d,new Date(y,m-1,1).toLocaleDateString('fr-CA',{month:'short'})])}}
   else for(const y of Y)if(y.start)mk.push([y.s,'janv. '+y.y]);
