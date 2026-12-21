@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes actions en direct</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#0a0a0a,#f4f4f4);--mut:light-dark(#5c5c5c,#a6a6a6);--line:light-dark(#dedede,#2c2c2c);--soft:light-dark(#f3f3f3,#161616);--mint:#b8f5d0;--dn:light-dark(#c01432,#ff7d8e);--up:light-dark(#0a6b3b,#b8f5d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.d{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h2{font-size:22px}
+.w{max-width:860px;margin:0 auto;padding-inline:max(16px,4vw)}
+.n{font-variant-numeric:tabular-nums}.mut{color:var(--mut);font-size:14px}.up{color:var(--up)}.dn{color:var(--dn)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.b{min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid var(--ink);background:none;font-weight:600}
+.b.k{background:var(--ink);color:var(--bg)}.b:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #2f9e68;outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--mint);color:#0a0a0a;padding-block:24px 28px}
+.top h1{font-size:18px}
+.big{font-size:clamp(44px,13vw,84px);letter-spacing:-.03em;margin:22px 0 10px}
+.gain{font-size:19px;font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:6px 28px;margin:14px 0 22px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.top .b{border-color:#0a0a0a}.top .b.k{background:#0a0a0a;color:#fff}
+.top :focus-visible{outline-color:#0a0a0a}
+#msg{min-height:22px;margin:12px 0 0;font-size:14px}
+body.drag .top{box-shadow:inset 0 0 0 6px #0a0a0a}
+</style>
+<header class="top"><div class="w">
+  <h1>Mes actions en direct</h1>
+  <div class="big d n" id="val">—</div>
+  <div class="gain n" id="gain">Chargement…</div>
+  <div class="facts n" id="facts"></div>
+  <div class="acts">
+    <button class="b k" id="key" type="button">Clé Finnhub</button>
+  </div>
+  <p id="msg" role="status"></p>
+</div></header>
+
+<style>
+#rev{border-bottom:1px solid var(--line);background:var(--soft);padding-block:22px}
+.rl{list-style:none;margin:12px 0 16px;padding:0}
+.rl label{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.rl input{width:22px;height:22px;flex:none;accent-color:#2f9e68}
+.rl span{flex:1}.rl small{display:block;color:var(--mut);font-size:14px}.rl em{font-style:normal;color:var(--dn)}
+</style>
+
+<style>
+main{padding-block:30px 60px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.hd .b{min-height:44px;padding:0 16px}
+.p{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
+.p b{font:700 22px/1.2 "Space Grotesk",sans-serif}.p .r{text-align:right}
+.p .g{font-weight:600}.p i{grid-column:1/-1;height:8px;background:var(--soft);margin-top:10px;border-radius:4px;overflow:hidden}
+.p i::before{content:"";display:block;height:100%;width:var(--s);background:light-dark(#0a0a0a,#b8f5d0)}
+#tx{margin-top:6px}
+.t{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:13px 0;min-height:44px}
+.t small{display:block;color:var(--mut);font-size:14px}.t>span:last-child{font-weight:600}
+.no{padding:22px 0;border-top:1px solid var(--line);color:var(--mut)}
+</style>
+<main class="w">
+  <style>
+.yr{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;margin-inline:-4px}
+.yr button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:none;font-weight:600}
+.yr button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#pf{margin:12px 0 10px}#pf b{display:block;font:700 clamp(40px,11vw,60px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em}#pf span{font-weight:600}
+#cap{min-height:24px;font-size:15px}
+#ch{display:block;width:100%;height:clamp(220px,46vw,320px);touch-action:pan-y;margin-top:6px}
+#ch text{font:13px Inter,sans-serif;fill:var(--mut)}
+#ys{margin:14px 0 38px}
+.y{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
+.y b{font:700 20px/1.3 "Space Grotesk",sans-serif}.y .r{text-align:right}.y .g{font-weight:600}
+  </style>
+  <div class="hd"><h2>Progression</h2></div>
+  <div class="yr" id="yr" role="group" aria-label="Période"></div>
+  <div class="n" id="pf"></div>
+  <div class="n" id="cap" aria-live="off"></div>
+  <svg id="ch" role="img" aria-label="Valeur du portefeuille et montant investi dans le temps"></svg>
+  <div class="n" id="ys"></div>
+  <div class="hd"><h2>Positions</h2></div>
+  <div id="pos" class="n"></div>
+  <div class="hd" style="margin-top:38px"><h2>Transactions</h2><button class="b" id="add" type="button">Ajouter</button></div>
+  <div id="tx" class="n"></div>
+  <p class="mut" style="margin-top:26px">Touche une transaction pour la modifier. Prix américains en direct par Finnhub. Les titres de Toronto aussi inscrits à New York sont estimés : prix américain × taux de change. Les autres gardent leur dernier prix inscrit. Tout reste dans ce navigateur, ta clé comprise.</p>
+</main>
+
+<style>
+dialog{border:0;border-radius:18px;padding:22px;width:min(480px,calc(100vw - 24px));background:var(--bg);color:var(--ink);max-height:92dvh;overflow:auto}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+form label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+form input,form select{min-height:48px;width:100%;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+form .acts{grid-column:1/-1;margin-top:6px}#ferr{grid-column:1/-1;margin:0;color:var(--dn);font-size:14px}#ferr:empty{display:none}
+#del{color:var(--dn);border-color:currentColor;margin-left:auto}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Transaction</h2>
+<form id="f" autocomplete="off" novalidate>
+  <label>Type<select id="fk"><option value="achat">Achat</option><option value="vente">Vente</option><option value="dividende">Dividende</option></select></label>
+  <label>Titre<input id="fs" maxlength="12" autocapitalize="characters"></label>
+  <label>Quantité<input id="fq" inputmode="decimal"></label>
+  <label>Date<input id="fd" type="date"></label>
+  <label>Prix par action<input id="fp" inputmode="decimal"></label>
+  <label>Devise du titre<select id="fc"><option value="CAD">CAD (Toronto)</option><option value="USD">USD (États-Unis)</option></select></label>
+  <label style="grid-column:1/-1">Total en $ CA<input id="fa" inputmode="decimal"></label>
+  <p id="ferr" role="alert"></p>
+  <div class="acts"><button class="b k" type="submit">Enregistrer</button><button class="b" id="fx" type="button">Fermer</button><button class="b" id="del" type="button">Supprimer</button></div>
+</form></dialog>
+
+<dialog id="kd" aria-labelledby="kt"><h2 id="kt">Clé Finnhub</h2>
+<p class="mut">Crée un compte gratuit sur <a href="https://finnhub.io/register" target="_blank" rel="noopener" style="color:inherit">finnhub.io</a>, copie ta clé API et colle-la ici.</p>
+<form id="kf"><label style="grid-column:1/-1">Clé API<input id="kv" type="password" autocomplete="off"></label>
+<div class="acts"><button class="b k" type="submit">Connecter</button><button class="b" id="kx" type="button">Fermer</button></div></form></dialog>
+<script>
+{
+/* Données gardées dans ce navigateur */
+const KEY='mes-actions-v1';
+const SEED={tx:{
+ 'cco-20261210':{k:'achat',s:'CCO',n:'Cameco',d:'2026-12-10',h:'12:58',q:.2725,p:91.71,cur:'CAD',fx:0,a:24.99},
+ 'usd-20261210':{k:'achat',s:'USD',n:'ProShares Ultra Semiconductors',d:'2026-12-10',h:'12:59',q:.4673,p:36.4375,cur:'USD',fx:1.467512,a:24.99}},
+ prices:{'CCO-CAD':{p:97.88,day:'2026-12-18',at:0},'USD-USD':{p:46.59,day:'2026-12-21',at:0},_fx:{p:1.43722377,day:'2026-12-21',at:0}}};
+let D=SEED;try{D=JSON.parse(localStorage.getItem(KEY))||SEED}catch{}
+D.hist??={};
+const L={tx:[],prices:[],hist:[]};
+const fire=c=>L[c].forEach(f=>f({docs:Object.entries(D[c]).map(([id,x])=>({id,data:()=>x}))}));
+const save=c=>{localStorage.setItem(KEY,JSON.stringify(D));fire(c)};
+window.localDb={collection:c=>({onSnapshot:f=>{L[c].push(f);fire(c)}}),doc:p=>{const[c,i]=p.split('/');return{set:async v=>{D[c][i]=v;save(c)},delete:async()=>{delete D[c][i];save(c)}}}};
+}
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(typeof v==='number')return v;let s=String(v??'').replace(/[^\d.,-]/g,'');if(s.includes('.')&&s.includes(','))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,''):s.replace(/,/g,'');return parseFloat(s.replace(',','.'))};
+const money=(v,c='CAD')=>v.toLocaleString('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2})+(c==='USD'?' $ US':' $');
+const sg=v=>(v<0?'−':'+')+money(Math.abs(v));
+const pct=v=>(v<0?'−':'+')+Math.abs(v*100).toLocaleString('fr-CA',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+const qf=v=>v.toLocaleString('fr-CA',{maximumFractionDigits:6});
+const now=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const isD=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(new Date(s+'T12:00'));
+const df=s=>isD(s)?new Date(s+'T12:00').toLocaleDateString('fr-CA',{day:'numeric',month:'short',year:'numeric'}):'—';
+const K={achat:'Achat',vente:'Vente',dividende:'Dividende'};
+const sym=s=>String(s||'').toUpperCase().replace(/\.(TO|TRT)$/,'').replace(/[^A-Z0-9.\-]/g,'').slice(0,12);
+const pid=(s,c)=>s+'-'+c;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const say=t=>{$('msg').textContent=t||''};
+let tx=[],px={},db=null,ready=false,edit=null;
+
+function calc(){
+  const P={};let real=0,div=0;
+  for(const t of [...tx].sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h)||(a.k==='vente')-(b.k==='vente'))){
+    if(t.k==='dividende'){div+=t.a;continue}
+    const p=P[pid(t.s,t.cur)]??={s:t.s,cur:t.cur,q:0,c:0,n:''};if(t.n)p.n=t.n;
+    if(t.k==='achat'){p.q+=t.q;p.c+=t.a}
+    else{const x=Math.min(t.q,p.q),c=p.q?p.c*x/p.q:0;real+=t.a-c;p.c-=c;p.q-=x}
+  }
+  const list=Object.values(P).filter(p=>p.q>1e-6);
+  const used=tx.filter(t=>t.fx).sort((a,b)=>a.d.localeCompare(b.d)).at(-1);
+  const fx=px._fx?.p||(used?used.fx/1.015:0);
+  for(const p of list){const q=px[pid(p.s,p.cur)];p.px=q;p.v=q&&(p.cur==='CAD'||fx)?p.q*q.p*(p.cur==='USD'?fx:1):null}
+  return{list,real,div,fx}
+}
+function render(){
+  if(!ready)return;
+  const{list,real,div,fx}=calc(),C=list.reduce((s,p)=>s+p.c,0),V=list.reduce((s,p)=>s+(p.v??p.c),0),g=V-C;
+  $('val').textContent=money(V);
+  $('gain').textContent=list.length?(g<0?'▼ ':'▲ ')+sg(g)+' ('+pct(C?g/C:0)+')':'Ajoute un premier achat pour commencer';
+  const f=[];if(list.length)f.push('Investi '+money(C));if(Math.abs(real)>.004)f.push('Gain réalisé '+sg(real));if(div)f.push('Dividendes '+money(div));
+  if(fx&&list.some(p=>p.cur==='USD'))f.push('1 $ US = '+fx.toLocaleString('fr-CA',{maximumFractionDigits:4})+' $');
+  $('facts').innerHTML=f.map(x=>'<span>'+esc(x)+'</span>').join('');
+  list.sort((a,b)=>(b.v??b.c)-(a.v??a.c));
+  $('pos').innerHTML=list.map(p=>{const d=p.v==null?null:p.v-p.c;return `<div class="p"><b>${esc(p.s)}</b><b class="r">${p.v==null?'—':esc(money(p.v))}</b>
+    <span class="mut">${p.n?esc(p.n)+'<br>':''}${esc(qf(p.q))} × ${p.px?esc(money(p.px.p,p.cur)):'prix inconnu'}</span><span class="r g ${d<0?'dn':'up'}">${d==null?'':esc(sg(d))+'<br>'+esc(pct(p.c?d/p.c:0))}</span>
+    <span class="mut">Coût moyen ${esc(money(p.c/p.q))}</span><span class="mut r">${p.px?esc((p.px.src?.startsWith('≈')?p.px.src+', ':'')+(p.px.at&&p.px.day===now()?new Date(p.px.at).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):df(p.px.day))):''}</span>
+    <i style="--s:${V?((p.v??p.c)/V*100).toFixed(1):0}%" role="img" aria-label="${V?Math.round((p.v??p.c)/V*100):0} % du portefeuille"></i></div>`}).join('')||'<div class="no">Aucune position.</div>';
+  $('tx').innerHTML=[...tx].sort((a,b)=>(b.d+b.h).localeCompare(a.d+a.h)).map(t=>`<button class="t" type="button" data-id="${esc(t.id)}"><span>${K[t.k]} · <b>${esc(t.s)}</b><small>${esc(df(t.d))}${t.k!=='dividende'?' · '+esc(qf(t.q))+' × '+esc(money(t.p,t.cur)):''}</small></span><span>${esc(money(t.a))}</span></button>`).join('')||'<div class="no">Aucune transaction.</div>';
+  draw();snap()
+}
+
+/* Progression : la valeur passée est recalculée avec les transactions et les prix gardés chaque jour */
+let hist={},hok=false,view='',G=null,snT=null;
+const dn=s=>{const[y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const nd=n=>new Date(n*864e5).toISOString().slice(0,10);
+const y1=y=>dn(y+'-01-01');
+function series(){
+  const S={},put=(k,d,p)=>{if(p>0&&isD(d))(S[k]??=new Map()).set(dn(d),p)};
+  for(const t of tx){if(t.k!=='dividende')put(pid(t.s,t.cur),t.d,t.p);if(t.fx)put('_fx',t.d,t.fx/1.015)}
+  for(const[d,h]of Object.entries(hist))for(const[k,p]of Object.entries(h))put(k,d,p);
+  for(const[k,q]of Object.entries(px))put(k,q.day,q.p);
+  for(const k in S)S[k]=[...S[k]].sort((a,b)=>a[0]-b[0]);
+  return S
+}
+function at(a,d){
+  if(!a?.length)return 0;if(d<=a[0][0])return a[0][1];
+  let l=0,h=a.length-1;if(d>=a[h][0])return a[h][1];
+  while(h-l>1){const m=(l+h)>>1;a[m][0]<=d?l=m:h=m}
+  return a[l][1]+(a[h][1]-a[l][1])*(d-a[l][0])/(a[h][0]-a[l][0])
+}
+function build(){
+  const T=tx.filter(t=>isD(t.d)).map(t=>({...t,n0:dn(t.d)})).sort((a,b)=>a.n0-b.n0||(a.k==='vente')-(b.k==='vente'));
+  if(!T.length)return null;
+  const S=series(),first=T[0].n0,end=Math.max(dn(now()),first),days=new Set([first,end]);
+  for(const t of T){days.add(t.n0);if(t.n0>first)days.add(t.n0-1)}
+  for(const d of Object.keys(hist))if(isD(d))days.add(dn(d));
+  for(const q of Object.values(px))if(isD(q.day))days.add(dn(q.day));
+  for(let y=+nd(first).slice(0,4)+1;y1(y)<=end;y++){days.add(y1(y));days.add(y1(y)-1)}
+  const P=[],Q={};let i=0,net=0;
+  for(const d of [...days].filter(d=>d>=first&&d<=end).sort((a,b)=>a-b)){
+    for(;i<T.length&&T[i].n0<=d;i++){const t=T[i],k=pid(t.s,t.cur);
+      if(t.k==='dividende'){net-=t.a;continue}
+      const p=Q[k]??={q:0,usd:t.cur==='USD'};
+      if(t.k==='achat'){p.q+=t.q;net+=t.a}else{p.q=Math.max(0,p.q-t.q);net-=t.a}}
+    let v=0;for(const k in Q)if(Q[k].q>1e-6)v+=Q[k].q*at(S[k],d)*(Q[k].usd?at(S._fx,d)||1:1);
+    P.push({d,v,net})
+  }
+  const Y=[];
+  for(let y=+nd(first).slice(0,4);y<=+nd(end).slice(0,4);y++){
+    const a=P.findLast(p=>p.d<y1(y)),z=P.findLast(p=>p.d<y1(y+1)),v0=a?a.v:0,n0=a?a.net:0,s=Math.max(y1(y),first),e=Math.min(y1(y+1)-1,end);
+    const g=z.v-v0-(z.net-n0);let base=v0;
+    for(const t of T)if(t.n0>=s&&t.n0<=e)base+=(t.k==='achat'?t.a:-t.a)*(a?(e-t.n0+1)/(e-s+1):t.k==='achat'?1:0);
+    Y.push({y,s,e,v0,v:z.v,add:z.net-n0,g,r:base>0?g/base:null,start:!!a})
+  }
+  return{P,Y,first,end}
+}
+function draw(){
+  const b=ready?build():null;$('yr').hidden=!b;
+  if(!b){G=null;$('ch').innerHTML='';$('ys').innerHTML='';$('pf').innerHTML='';$('cap').textContent=ready?'Le graphique commence à ton premier achat.':'';return}
+  const Y=b.Y;if(view!=='all'&&!Y.some(y=>String(y.y)===view))view=String(Y.at(-1).y);
+  const tabs=[...Y].reverse().map(y=>[String(y.y),y.y]).concat([['all','Depuis le début']]),sig=tabs.join()+view;
+  if($('yr').dataset.s!==sig){$('yr').dataset.s=sig;$('yr').innerHTML=tabs.map(([k,l])=>`<button type="button" data-y="${k}" aria-pressed="${k===view}">${l}</button>`).join('')}
+  const cur=Y.find(y=>String(y.y)===view),s=cur?cur.s:b.first,e=cur?cur.e:b.end,pts=b.P.filter(p=>p.d>=s&&p.d<=e);
+  const lz=b.P.at(-1),ag=lz.v-lz.net,buy=tx.reduce((a,t)=>a+(t.k==='achat'?t.a:0),0),pg=cur?cur.g:ag,pr=cur?cur.r:buy?ag/buy:null;
+  $('pf').innerHTML=`<div class="mut">${cur?'Performance '+cur.y+(cur.start?(cur.e<y1(cur.y+1)-1?', depuis le début de janvier':''):', depuis le '+esc(df(nd(cur.s)))):'Performance depuis le début'}</div><b class="${pg<0?'dn':'up'}">${pr==null?'—':esc(pct(pr))}</b><span>${esc(sg(pg))}</span>`;
+  const W=$('ch').clientWidth,H=$('ch').clientHeight;if(!W)return;
+  const vals=pts.flatMap(p=>[p.v,p.net]),hi0=Math.max(...vals),lo0=Math.min(...vals),pad=(hi0-lo0)*.12||Math.max(1,hi0*.05),lo=Math.max(Math.min(0,lo0),lo0-pad),hi=hi0+pad;
+  const lab=v=>v.toLocaleString('fr-CA',{maximumFractionDigits:hi-lo<8?1:0})+' $',ml=Math.max(lab(lo).length,lab(hi).length)*7.5+10,mr=12,mt=10,mb=28;
+  const X=d=>ml+(e>s?(d-s)/(e-s):.5)*(W-ml-mr),Yy=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb);
+  let o='';for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3;o+=`<line x1="${ml}" x2="${W-mr}" y1="${Yy(v)}" y2="${Yy(v)}" stroke="var(--line)"/><text x="${ml-8}" y="${Yy(v)+4}" text-anchor="end">${esc(lab(v))}</text>`}
+  const mk=[];
+  if(cur){for(let m=0;m<12;m++){const d=dn(cur.y+'-'+String(m+1).padStart(2,'0')+'-01');if(d>=s&&d<=e)mk.push([d,new Date(cur.y,m,1).toLocaleDateString('fr-CA',{month:'short'})])}}
+  else for(const y of Y)if(y.start)mk.push([y.s,'janv. '+y.y]);
+  if(mk.length<2){const f=d=>new Date(nd(d)+'T12:00').toLocaleDateString('fr-CA',{day:'numeric',month:'short'});mk.length=0;mk.push([s,f(s)]);if(e>s)mk.push([e,f(e)])}
+  let lx=-99;for(const[d,t]of mk){const x=X(d),w=t.length*3.7,cx=Math.min(Math.max(x,ml+w),W-mr-w);if(!cur&&Y.length>1)o+=`<line x1="${x}" x2="${x}" y1="${mt}" y2="${H-mb}" stroke="var(--line)"/>`;if(cx-w<lx+8)continue;o+=`<text x="${cx}" y="${H-7}" text-anchor="middle">${esc(t)}</text>`;lx=cx+w}
+  const path=k=>pts.map((p,i)=>(i?'L':'M')+X(p.d).toFixed(1)+' '+Yy(p[k]).toFixed(1)).join('');
+  o+=`<path d="${path('v')}L${X(e)} ${H-mb}L${X(pts[0].d)} ${H-mb}Z" fill="#b8f5d0" opacity=".45"/><path d="${path('net')}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/><path d="${path('v')}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>`;
+  const z=pts.at(-1);o+=`<g id="cu"><line y1="${mt}" y2="${H-mb}" stroke="var(--ink)" opacity=".35"/><circle r="6" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/></g>`;
+  $('ch').innerHTML=o;G={pts,X,Yy,z};mark(z);
+  $('ys').innerHTML=[...Y].reverse().map(y=>`<div class="y"><b>${y.y}</b><b class="r">${esc(money(y.v))}</b><span class="mut">${y.start?'Début janvier '+esc(money(y.v0)):'Depuis le '+esc(df(nd(y.s)))}<br>${y.add<0?'Retiré ':'Ajouté '}${esc(money(Math.abs(y.add)))}</span><span class="r g ${y.g<0?'dn':'up'}">${esc(sg(y.g))}${y.r==null?'':'<br>'+esc(pct(y.r))}</span></div>`).join('')
+}
+function mark(p){
+  if(!G||!p)return;const g=$('cu'),x=G.X(p.d);g.children[0].setAttribute('x1',x);g.children[0].setAttribute('x2',x);g.children[1].setAttribute('cx',x);g.children[1].setAttribute('cy',G.Yy(p.v));
+  $('cap').innerHTML=`${esc(df(nd(p.d)))} : <b>${esc(money(p.v))}</b> <span class="mut">– – investi ${esc(money(p.net))}</span>`
+}
+const hov=e=>{if(!G)return;const x=e.clientX-$('ch').getBoundingClientRect().left;mark(G.pts.reduce((a,b)=>Math.abs(G.X(b.d)-x)<Math.abs(G.X(a.d)-x)?b:a))};
+$('ch').addEventListener('pointermove',hov);$('ch').addEventListener('pointerdown',hov);$('ch').addEventListener('pointerleave',()=>G&&mark(G.z));
+$('yr').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.y;draw()}};
+const chO=new ResizeObserver(()=>draw());chO.observe($('ch'));
+/* Garde les prix de chaque jour, au plus une fois par minute */
+function snap(){
+  if(!hok||!ready||snT)return;
+  snT=setTimeout(async()=>{snT=setTimeout(()=>{snT=null;snap()},60000);
+    const N={};for(const[k,q]of Object.entries(px))if(isD(q.day))(N[q.day]??={})[k]=q.p;
+    for(const d in N){const o=hist[d]||{};if(Object.keys(N[d]).some(k=>o[k]!==N[d][k])){const v={...o,...N[d]};hist[d]=v;try{await db.doc('hist/'+d).set({p:v})}catch{}}}
+  },2500)
+}
+
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const bare=t=>({k:t.k,s:t.s,n:t.n||'',d:t.d,h:t.h||'',q:t.q,p:t.p,cur:t.cur,fx:t.fx||0,a:t.a});
+async function setPx(s,cur,p,day,src,force,at=Date.now()){const o=px[pid(s,cur)];if(o&&(force?o.day>day:o.day>=day))return;const v={p,day,at,src};px[pid(s,cur)]=v;await db.doc('prices/'+pid(s,cur)).set(v)}
+/* Prix en direct */
+const US={CCO:'CCJ',CNR:'CNI',T:'TU',RY:'RY',TD:'TD',BNS:'BNS',BMO:'BMO',CM:'CM',ENB:'ENB',CNQ:'CNQ',SU:'SU',SHOP:'SHOP',CP:'CP',BN:'BN',BAM:'BAM',MFC:'MFC',SLF:'SLF',TRP:'TRP',BCE:'BCE',NTR:'NTR',AEM:'AEM',WPM:'WPM',FNV:'FNV',CVE:'CVE'};
+const FXS='OANDA:USD_CAD',day=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let key='',ws=null,subs=new Set(),wait=1000,last={},tick=null,gen=0;
+try{key=localStorage.getItem('finnhub-key')||''}catch{}
+const feed=p=>p.cur==='USD'?p.s:US[p.s];
+const want=()=>[...new Set(calc().list.map(feed).filter(Boolean))];
+function put(s,p,t){if(p>0&&!(last[s]?.t>t)){last[s]={p,t};tick??=setTimeout(flush,1000)}}
+async function flush(){
+  tick=null;const f=last[FXS];
+  if(f)await db.doc('prices/_fx').set({p:f.p,day:day(f.t),at:f.t});
+  const fx=px._fx?.p;
+  for(const p of calc().list){const s=feed(p),q=last[s];if(!q)continue;const cad=p.cur==='CAD';if(cad&&!fx)continue;
+    await setPx(p.s,p.cur,cad?q.p*fx:q.p,day(q.t),cad?'≈ '+s+' × change':'Finnhub',true,q.t)}
+}
+async function rates(){try{const j=await(await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=CAD')).json(),p=+j.rates?.CAD;if(p>0&&!last[FXS]&&!(px._fx?.day>j.date))await db.doc('prices/_fx').set({p,day:j.date,at:Date.now()})}catch{}}
+async function quotes(g){
+  const bad=[];
+  for(const s of want()){
+    let r;try{r=await fetch('https://finnhub.io/api/v1/quote?symbol='+encodeURIComponent(s)+'&token='+encodeURIComponent(key))}catch{return}
+    if(g!==gen)return;
+    if(r.status===401){stop();say('Clé Finnhub refusée. Vérifie-la.');return}
+    if(r.status===429)return;
+    const j=r.ok?await r.json():{};if(j.c>0)put(s,+j.c,(+j.t||0)*1000||Date.now());else bad.push(s)
+  }
+  if(bad.length)say('Sans prix chez Finnhub : '+bad.join(', '))
+}
+function sync(){if(ws?.readyState!==1)return;const n=new Set([...want(),FXS]);
+  for(const s of n)if(!subs.has(s))ws.send(JSON.stringify({type:'subscribe',symbol:s}));
+  for(const s of subs)if(!n.has(s))ws.send(JSON.stringify({type:'unsubscribe',symbol:s}));subs=n}
+function stop(){gen++;const w=ws;ws=null;w?.close()}
+function start(){
+  stop();if(!key||!ready)return say(key?'':'Ajoute ta clé Finnhub pour recevoir les prix en direct.');
+  const g=gen,w=ws=new WebSocket('wss://ws.finnhub.io?token='+encodeURIComponent(key));say('Connexion à Finnhub…');
+  w.onopen=()=>{subs=new Set();sync();wait=1000;say('Connecté à Finnhub. Les prix bougent quand le marché est ouvert.')};
+  w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.type==='trade')for(const t of m.data||[])put(t.s,+t.p,+t.t)};
+  w.onclose=()=>{if(g!==gen)return;say('Connexion perdue, nouvel essai…');setTimeout(()=>{if(g===gen)start()},wait);wait=Math.min(wait*2,60000)};
+  quotes(g)
+}
+setInterval(()=>{if(key&&ws&&document.visibilityState==='visible')quotes(gen)},60000);
+setInterval(rates,36e5);
+$('key').onclick=()=>{$('kv').value='';$('kd').showModal()};$('kx').onclick=()=>$('kd').close();
+$('kf').onsubmit=e=>{e.preventDefault();const v=$('kv').value.trim();if(!v)return;key=v;try{localStorage.setItem('finnhub-key',v)}catch{}$('kv').value='';$('kd').close();wait=1000;start()};
+
+/* Ajout et modification */
+const FI=['fk','fs','fq','fd','fp','fc','fa'];
+function open(t){edit=t?.id||null;$('dt').textContent=t?'Modifier la transaction':'Ajouter une transaction';
+  const s=v=>v?String(v).replace('.',','):'';
+  $('fk').value=t?.k||'achat';$('fs').value=t?.s||'';$('fq').value=s(t?.q);$('fd').value=t?.d||now();$('fp').value=s(t?.p);$('fc').value=t?.cur||'CAD';$('fa').value=s(t?.a);
+  $('del').hidden=!t;$('del').textContent='Supprimer';$('ferr').textContent='';$('dlg').showModal()}
+$('add').onclick=()=>open();$('fx').onclick=()=>$('dlg').close();
+$('tx').onclick=e=>{const b=e.target.closest('.t');if(b)open(tx.find(t=>t.id===b.dataset.id))};
+const auto=()=>{const q=num($('fq').value),p=num($('fp').value);if(!edit&&$('fc').value==='CAD'&&q>0&&p>0)$('fa').value=(q*p).toFixed(2).replace('.',',')};
+$('fq').oninput=$('fp').oninput=auto;
+$('f').onsubmit=async e=>{e.preventDefault();
+  const o=tx.find(t=>t.id===edit),t={...(o||{}),k:$('fk').value,s:sym($('fs').value),d:$('fd').value,q:num($('fq').value)||0,p:num($('fp').value)||0,cur:$('fc').value,a:num($('fa').value)||0};
+  if(o&&o.s!==t.s)t.n='';
+  if(!t.s||!isD(t.d)||!(t.a>0)||(t.k!=='dividende'&&!(t.q>0&&t.p>0)))return $('ferr').textContent='Remplis le titre, la date, la quantité, le prix et le total.';
+  if(!db)return $('ferr').textContent='Données indisponibles.';
+  try{await db.doc('tx/'+(edit||uid())).set(bare(t));if(t.k!=='dividende')await setPx(t.s,t.cur,t.p,t.d,'saisie');$('dlg').close();say('Transaction enregistrée.')}catch(x){$('ferr').textContent='Refusé : '+(x.message||x.code)}};
+$('del').onclick=async()=>{if($('del').textContent==='Supprimer'){$('del').textContent='Confirmer ?';return}
+  try{await db.doc('tx/'+edit).delete();$('dlg').close();say('Transaction supprimée.')}catch(x){$('ferr').textContent='Refusé : '+(x.message||x.code)}};
+
+(async()=>{
+  db=window.localDb;const tm=0,err=()=>{};
+  db.collection('prices').onSnapshot(s=>{px={};for(const d of s.docs){const x=d.data();if(+x.p>0)px[d.id]={p:+x.p,day:String(x.day||''),at:+x.at||0,src:String(x.src||'')}}render()},err);
+  db.collection('hist').onSnapshot(s=>{hist={};for(const d of s.docs)if(isD(d.id)){const o={};for(const[k,p]of Object.entries(d.data().p||{}))if(+p>0)o[k]=+p;hist[d.id]=o}hok=true;if(ready){draw();snap()}},()=>{});
+  db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>{const x=d.data();return{id:d.id,k:K[x.k]?x.k:'achat',s:sym(x.s),n:String(x.n||''),d:String(x.d||''),h:String(x.h||''),q:+x.q||0,p:+x.p||0,cur:x.cur==='USD'?'USD':'CAD',fx:+x.fx||0,a:+x.a||0}});ready=true;clearTimeout(tm);render();sync()},err);
+  start();rates();
+})();
+}
+</script>
+</body>
+</html>
