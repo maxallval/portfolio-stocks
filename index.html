@@ -481,8 +481,8 @@ function live(t,on){$('st').dataset.live=on||'';$('st').className=on?'on':'';if(
 function stop(){live('Hors ligne');gen++;const w=ws;ws=null;w?.close()}
 function start(){
   stop();if(!key||!ready)return say(key?'':!tx.length?'':'Ajoute tes clés pour recevoir les prix.');
-  const g=gen,w=ws=new WebSocket('wss://ws.finnhub.io?token='+encodeURIComponent(key));say('Connexion à Finnhub…');
-  w.onopen=()=>{subs=new Set();sync();wait=1000;live('En direct',1);say('Connecté à Finnhub.')};
+  const g=gen,w=ws=new WebSocket('wss://ws.finnhub.io?token='+encodeURIComponent(key));live('Connexion…');
+  w.onopen=()=>{subs=new Set();sync();wait=1000;live('En direct',1)};
   w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.type==='trade')for(const t of m.data||[])put(t.s,+t.p,+t.t)};
   w.onclose=()=>{if(g!==gen)return;live('Reconnexion…');setTimeout(()=>{if(g===gen)start()},wait);wait=Math.min(wait*2,60000)};
   quotes(g)
@@ -506,11 +506,10 @@ async function backfill(){
     const j=await R.json(),n=j.Information||j.Note;if(!n)return j;
     if(/per day/i.test(n)&&i>0||i>2)throw Object.assign(new Error('limite Alpha Vantage atteinte (25 requêtes par jour)'),{stop:1});await sleep(2000)}};
   for(const[k,sy,p]of J){
-    say('Historique des prix…');
     try{const q=await past(ask,k,sy);if(q&&k==='_fx'&&!(px._fx?.day>q.day))await db.doc('prices/_fx').set({p:q.p,day:q.day,at:Date.now()});if(q&&p)await setPx(p.s,p.cur,q.p,q.day,'av',true);done[k]=now();try{localStorage.setItem('av-done2',JSON.stringify(done))}catch{}}
     catch(e){if(e.stop){stop=e.message;break}bad.push(k.replace(/-(CAD|USD)$/,''))}
     await sleep(1300)}
-  avb=false;say(stop?'Historique incomplet : '+stop+'.':bad.length?'Historique introuvable : '+bad.join(', '):'Historique à jour.')
+  avb=false;say(stop?'Historique incomplet : '+stop+'.':bad.length?'Historique introuvable : '+bad.join(', '):'')
 }
 
 /* Onglets */
