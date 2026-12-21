@@ -36,7 +36,7 @@ body.drag{outline:4px dashed var(--acc);outline-offset:-8px}
 <header class="top"><div class="w">
   <h1>Mes actions</h1>
   <div class="acts">
-    <button class="b" id="key" type="button">Clé Finnhub</button>
+    <button class="b" id="key" type="button">Clés</button>
     <button class="b k" id="imp" type="button">Importer</button>
     <input id="file" type="file" accept="image/*,.pdf,.csv,.txt" multiple hidden>
   </div>
@@ -100,7 +100,7 @@ body:not(.empty) #emp,body.empty .grid,body.empty .foot{display:none}
       <div id="p-tx" role="tabpanel" aria-labelledby="t-tx" hidden><div id="tx" class="n"></div><button class="b" id="add" type="button">Ajouter une transaction</button></div>
     </section>
   </div>
-  <div class="foot"><p class="mut">S&amp;P 500 : ce que vaudrait le même argent placé aux mêmes dates dans l'indice (FNB SPY, en dollars américains, sans dividendes ni variation du taux de change). Prix américains en direct par Finnhub. Les titres de Toronto aussi inscrits à New York sont estimés : prix américain × taux de change. Les autres gardent leur dernier prix inscrit. Les relevés sont lus dans ce navigateur et tout y reste, ta clé comprise.</p>
+  <div class="foot"><p class="mut">S&amp;P 500 : ce que vaudrait le même argent placé aux mêmes dates dans l'indice (FNB SPY, en dollars américains, sans dividendes ni variation du taux de change). Prix américains en direct par Finnhub. Les titres de Toronto aussi inscrits à New York sont estimés : prix américain × taux de change. Les autres gardent leur dernier prix inscrit. Les relevés sont lus dans ce navigateur et tout y reste, tes clés comprises.</p>
   <button class="b" id="wipe" type="button" style="margin-top:8px">Tout effacer</button>
 </div></main>
 
@@ -138,9 +138,10 @@ form .acts{grid-column:1/-1;margin-top:6px}#ferr{grid-column:1/-1;margin:0;color
   <div class="acts"><button class="b k" type="submit">Enregistrer</button><button class="b" id="fx" type="button">Fermer</button><button class="b" id="del" type="button">Supprimer</button></div>
 </form></dialog>
 
-<dialog id="kd" aria-labelledby="kt"><h2 id="kt">Clé Finnhub</h2>
-<p class="mut">Crée un compte gratuit sur <a href="https://finnhub.io/register" target="_blank" rel="noopener" style="color:inherit">finnhub.io</a>, copie ta clé API et colle-la ici.</p>
-<form id="kf"><label style="grid-column:1/-1">Clé API<input id="kv" type="password" autocomplete="off"></label>
+<dialog id="kd" aria-labelledby="kt"><h2 id="kt">Clés de données</h2>
+<p class="mut">Deux clés gratuites, gardées dans ce navigateur seulement. Un champ laissé vide garde la clé déjà enregistrée.</p>
+<form id="kf"><label style="grid-column:1/-1"><span><a href="https://finnhub.io/register" target="_blank" rel="noopener">Finnhub</a> : prix en direct</span><input id="kv" type="password" autocomplete="off"></label>
+<label style="grid-column:1/-1"><span><a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener">Alpha Vantage</a> : courbe quotidienne depuis tes achats</span><input id="ka" type="password" autocomplete="off"></label>
 <div class="acts"><button class="b k" type="submit">Connecter</button><button class="b" id="kx" type="button">Fermer</button></div></form></dialog>
 <script>
 {
@@ -206,7 +207,7 @@ function render(){
 /* Progression : la valeur passée est recalculée avec les transactions et les prix gardés chaque jour */
 /* S&P 500 : clôtures du FNB SPY, par semaine depuis 2020 puis par jour (Alpha Vantage) */
 const SPX='200103:322.41 200110:325.71 200117:331.95 200124:328.77 200131:321.73 200207:332.2 200214:337.6 200221:333.48 200228:296.26 200306:297.46 200313:269.32 200320:228.8 200327:253.42 200403:248.19 200409:278.2 200417:286.64 200424:282.97 200501:282.79 200508:292.44 200515:286.28 200522:295.44 200529:304.32 200605:319.34 200612:304.21 200619:308.64 200626:300.05 200702:312.23 200710:317.59 200717:321.72 200724:320.88 200731:326.52 200807:334.57 200814:336.84 200821:339.48 200828:350.58 200904:342.57 200911:334.06 200918:330.65 200925:328.73 201002:333.84 201009:346.85 201016:347.29 201023:345.78 201030:326.54 201106:350.16 201113:358.1 201120:355.33 201127:363.67 201204:369.85 201211:366.3 201218:369.18 201224:369 201231:373.88 210108:381.26 210115:375.7 210122:382.88 210129:370.07 210205:387.71 210212:392.64 210219:390.03 210226:380.36 210305:383.63 210312:394.06 210319:389.48 210326:395.98 210401:400.61 210409:411.49 210416:417.26 210423:416.74 210430:417.3 210507:422.12 210514:416.58 210521:414.94 210528:420.04 210604:422.6 210611:424.31 210618:414.92 210625:426.61 210702:433.72 210709:435.52 210716:431.34 210723:439.94 210730:438.51 210806:442.49 210813:445.92 210820:443.36 210827:450.25 210903:453.08 210910:445.44 210917:441.4 210924:443.91 211001:434.24 211008:437.86 211015:445.87 211022:453.12 211029:459.25 211105:468.53 211112:467.27 211119:468.89 211126:458.97 211203:453.42 211210:470.74 211217:459.87 211223:470.6 211231:474.96 220107:466.09 220114:464.72 220121:437.98 220128:441.95 220204:448.7 220211:440.46 220218:434.23 220225:437.75 220304:432.17 220311:420.07 220318:444.52 220325:452.69 220401:452.92 220408:447.57 220414:437.79 220422:426.04 220429:412 220506:411.34 220513:401.72 220520:389.63 220527:415.26 220603:410.54 220610:389.8 220617:365.86 220624:390.08 220701:381.24 220708:388.67 220715:385.13 220722:395.09 220729:411.99 220805:413.47 220812:427.1 220819:422.14 220826:405.31 220902:392.24 220909:406.6 220916:385.56 220923:367.95 220930:357.18 221007:362.79 221014:357.63 221021:374.29 221028:389.02 221104:376.35 221111:398.51 221118:396.03 221125:402.33 221202:406.91 221209:393.28 221216:383.27 221223:382.91 221230:382.43 230106:388.08 230113:398.5 230120:395.88 230127:405.68 230203:412.35 230210:408.04 230217:407.26 230224:396.38 230303:404.19 230310:385.91 230317:389.99 230324:395.75 230331:409.39 230406:409.19 230414:412.46 230421:412.2 230428:415.93 230505:412.63 230512:411.59 230519:418.62 230526:420.02 230602:427.92 230609:429.9 230616:439.46 230623:433.21 230630:443.28 230707:438.55 230714:449.28 230721:452.18 230728:456.92 230804:446.81 230811:445.65 230818:436.5 230825:439.97 230901:451.19 230908:445.52 230915:443.37 230922:430.42 230929:427.48 231006:429.54 231013:431.5 231020:421.19 231027:410.68 231103:434.69 231110:440.61 231117:450.79 231124:455.3 231201:459.1 231208:460.2 231215:469.33 231222:473.65 231229:475.31 240105:467.92 240112:476.68 240119:482.43 240126:487.41 240202:494.35 240209:501.2 240216:499.51 240223:507.85 240301:512.85 240308:511.72 240315:509.83 240322:521.21 240328:523.07 240405:518.43 240412:510.85 240419:495.16 240426:508.26 240503:511.29 240510:520.84 240517:529.45 240524:529.44 240531:527.37 240607:534.01 240614:542.78 240621:544.51 240628:544.22 240705:554.64 240712:559.99 240719:548.99 240726:544.44 240802:532.9 240809:532.99 240816:554.31 240823:562.13 240830:563.68 240906:540.36 240913:562.01 240920:568.25 240927:571.47 241004:572.98 241011:579.58 241018:584.59 241025:579.04 241101:571.04 241108:598.19 241115:585.75 241122:595.51 241129:602.55 241206:607.81 241213:604.21 241220:591.15 241227:595.01 250103:591.95 250110:580.49 250117:597.58 250124:607.97 250131:601.82 250207:600.77 250214:609.7 250221:599.94 250228:594.18 250307:575.92 250314:562.81 250321:563.98 250328:555.66 250404:505.28 250411:533.94 250417:526.41 250425:550.64 250502:566.76 250509:564.34 250516:594.2 250523:579.11 250530:589.39 250606:599.14 250613:597 250620:594.28 250627:614.91 250703:625.34 250711:623.62 250718:627.58 250725:637.1 250801:621.72 250808:637.18 250815:643.44 250822:645.31 250829:645.05 250905:647.24 250912:657.41 250919:663.7 250926:661.82 251003:669.21 251010:653.02 251017:664.39 251024:677.25 251031:682.06 251107:670.97 251114:671.93 251121:659.03 251128:683.39 251205:685.69 251212:681.76 251219:680.59 251226:690.31 260102:683.17 260109:694.07 260116:691.66 260123:689.23 260130:691.97 260206:690.62 260213:681.75 260220:689.43 260227:685.99 260306:672.38 260313:662.29 260320:648.57 260327:634.09 260402:655.83 260410:679.46 260417:710.14 260424:713.94 260501:720.65 260508:737.62 260515:739.17 260522:745.64 260529:756.48 260605:737.55 260612:741.75 260618:746.74 260626:728.99 260702:744.78 260710:754.95 260717:743.29 260724:738.93 260731:747.03 260803:757.67 260804:771.33 260805:769.79 260806:768.56 260807:773.26 260810:773.03 260811:770.56 260812:772.49 260813:777.88 260814:776.34 260817:772.67 260818:767.45 260819:769.06 260820:762.6 260821:765.72 260824:763.47 260825:765.91 260826:766.08 260827:771.1 260828:769.35 260831:767.05 260901:761.78 260902:765.16 260903:773.17 260904:770.19 260908:765.96 260909:762.4 260910:757.83 260911:764.29 260914:760.88 260915:757.39 260916:754.05 260917:762.6 260918:761.69 260921:773.5 260922:773.38 260923:767.81 260924:767.18 260925:771.35 260928:765.61 260929:764.2 260930:762.63 261001:763.99 261002:769.64 261005:774.83 261006:779.09 261007:777.22 261008:773.93 261009:778.57 261012:778.1 261013:778.01 261014:769.6 261015:771.79 261016:763.25 261019:766.48 261020:769.05 261021:773.09 261022:763.96 261023:759.97 261026:765.37 261027:769.66 261028:772.31 261029:769.36 261030:755.72 261102:752.1 261103:754.35 261104:766.81 261105:733 261106:735.29 261109:752.69 261110:749.92 261111:759.81 261112:757.12 261113:754.37 261116:739.95 261117:732.44 261118:730.2 261119:715.87 261120:689.81 261123:722.29 261124:718.78 261125:716.7 261127:728.32 261130:732.92 261201:739.05 261202:738.86 261203:739.18 261204:728.08 261207:721.14 261208:724.36 261209:724.75 261210:703.5 261211:705.29 261214:697.43 261215:688.57 261216:696.15 261217:719.14 261218:727.39 261221:731.48'.split(' ').map(x=>{const[d,p]=x.split(':');return['20'+d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4),+p]});
-let hist={},hok=false,view='',G=null,snT=null;
+let ser={},hist={},hok=false,view='',G=null,snT=null;
 const dn=s=>{const[y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 const nd=n=>new Date(n*864e5).toISOString().slice(0,10);
 const y1=y=>dn(y+'-01-01');
@@ -215,6 +216,7 @@ function series(){
   for(const[d,p]of SPX)put('_spx',d,p);
   for(const t of tx){if(t.k!=='dividende')put(pid(t.s,t.cur),t.d,t.p);if(t.fx)put('_fx',t.d,t.fx/1.015)}
   for(const[d,h]of Object.entries(hist))for(const[k,p]of Object.entries(h))put(k,d,p);
+  for(const[k,o]of Object.entries(ser))for(const d in o)put(k,d,o[d]);
   for(const[k,q]of Object.entries(px))put(k,q.day,q.p);
   for(const k in S)S[k]=[...S[k]].sort((a,b)=>a[0]-b[0]);
   return S
@@ -232,7 +234,7 @@ function build(){
   for(const t of T){days.add(t.n0);if(t.n0>first)days.add(t.n0-1)}
   for(const d of Object.keys(hist))if(isD(d))days.add(dn(d));
   for(const q of Object.values(px))if(isD(q.day))days.add(dn(q.day));
-  for(const[d]of S._spx)if(d>first&&d<end)days.add(d);
+  for(const k in S)for(const[d]of S[k])if(d>first&&d<end)days.add(d);
   for(let y=+nd(first).slice(0,4)+1;y1(y)<=end;y++){days.add(y1(y));days.add(y1(y)-1)}
   const P=[],Q={};let i=0,net=0;
   for(const d of [...days].filter(d=>d>=first&&d<=end).sort((a,b)=>a-b)){
@@ -298,6 +300,19 @@ function snap(){
     const N={};for(const[k,q]of Object.entries(px))if(isD(q.day))(N[q.day]??={})[k]=q.p;
     for(const d in N){const o=hist[d]||{};if(Object.keys(N[d]).some(k=>o[k]!==N[d][k])){const v={...o,...N[d]};hist[d]=v;try{await db.doc('hist/'+d).set({p:v})}catch{}}}
   },2500)
+}
+
+/* Clôtures quotidiennes depuis le premier achat. ask(fonction, paramètres) rend la réponse JSON d'Alpha Vantage */
+function closes(j){const o={},k=Object.keys(j||{}).find(k=>/Time Series/i.test(k));if(k)for(const[d,v]of Object.entries(j[k])){const p=parseFloat(v['4. close']);if(isD(d)&&p>0)o[d]=p}return o}
+async function past(ask,k,symb){
+  const T=tx.filter(t=>isD(t.d)&&(k[0]==='_'||pid(t.s,t.cur)===k)).map(t=>t.d).sort();if(!T.length)return null;
+  const from=nd(dn(T[0])-7),fx=k==='_fx',arg=fx?{from_symbol:'USD',to_symbol:'CAD',datatype:'json'}:{symbol:symb,datatype:'json'};
+  let R=closes(await ask(fx?'FX_DAILY':'TIME_SERIES_DAILY',{...arg,outputsize:'compact'}));const D=Object.keys(R).sort();if(!D.length)throw new Error('introuvable');
+  const old=ser[k]||{};
+  if(k!=='_spx'&&from<D[0]&&!Object.keys(old).some(d=>d<D[0])){await sleep(1300);try{R={...closes(await ask(fx?'FX_WEEKLY':'TIME_SERIES_WEEKLY',arg)),...R}}catch{}}
+  const N={...old};for(const d in R)if(d>=from)N[d]=R[d];
+  if(JSON.stringify(N)!==JSON.stringify(old)){ser[k]=N;await db.doc('hist/s-'+k).set({p:N})}
+  const l=D.at(-1);return{day:l,p:R[l]}
 }
 
 /* Lecture des relevés */
@@ -445,7 +460,7 @@ async function quotes(g){
   for(const s of want()){
     let r;try{r=await fetch('https://finnhub.io/api/v1/quote?symbol='+encodeURIComponent(s)+'&token='+encodeURIComponent(key))}catch{return}
     if(g!==gen)return;
-    if(r.status===401){stop();say('Clé Finnhub refusée. Vérifie-la.');return}
+    if(r.status===401){stop();live('Clé Finnhub refusée');return}
     if(r.status===429)return;
     const j=r.ok?await r.json():{};if(j.c>0)put(s,+j.c,(+j.t||0)*1000||Date.now());else bad.push(s)
   }
@@ -457,7 +472,7 @@ function sync(){if(ws?.readyState!==1)return;const n=new Set([...want(),FXS]);
 function live(t,on){$('st').dataset.live=on||'';$('st').className=on?'on':'';if(t)$('st').textContent=t}
 function stop(){live('Hors ligne');gen++;const w=ws;ws=null;w?.close()}
 function start(){
-  stop();if(!key||!ready)return say(key?'':!tx.length?'':'Ajoute ta clé Finnhub pour recevoir les prix en direct.');
+  stop();if(!key||!ready)return say(key?'':!tx.length?'':'Ajoute tes clés pour recevoir les prix.');
   const g=gen,w=ws=new WebSocket('wss://ws.finnhub.io?token='+encodeURIComponent(key));say('Connexion à Finnhub…');
   w.onopen=()=>{subs=new Set();sync();wait=1000;live('En direct',1);say('Connecté à Finnhub.')};
   w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.type==='trade')for(const t of m.data||[])put(t.s,+t.p,+t.t)};
@@ -467,8 +482,28 @@ function start(){
 setInterval(()=>{if(key&&ws&&document.visibilityState==='visible')quotes(gen)},60000);
 setInterval(rates,36e5);
 $('wipe').onclick=e=>{const b=e.target;if(b.dataset.c){localStorage.removeItem('mes-actions-v2');location.reload()}else{b.dataset.c=1;b.textContent='Confirmer : tout effacer ?';setTimeout(()=>{delete b.dataset.c;b.textContent='Tout effacer'},4000)}};
-$('key').onclick=()=>{$('kv').value='';$('kd').showModal()};$('kx').onclick=()=>$('kd').close();
-$('kf').onsubmit=e=>{e.preventDefault();const v=$('kv').value.trim();if(!v)return;key=v;try{localStorage.setItem('finnhub-key',v)}catch{}$('kv').value='';$('kd').close();wait=1000;start()};
+$('key').onclick=()=>{$('kv').value=$('ka').value='';$('kd').showModal()};$('kx').onclick=()=>$('kd').close();
+$('kf').onsubmit=e=>{e.preventDefault();const v=$('kv').value.trim(),a=$('ka').value.trim();$('kv').value=$('ka').value='';$('kd').close();
+  if(a){avk=a;try{localStorage.setItem('av-key',a);localStorage.removeItem('av-done')}catch{}backfill()}
+  if(v){key=v;try{localStorage.setItem('finnhub-key',v)}catch{}wait=1000;start()}};
+/* Historique quotidien : une fois par jour et par titre */
+let avk='',avb=false;try{avk=localStorage.getItem('av-key')||''}catch{}
+async function backfill(){
+  if(avb||!avk||!ready||!hok||!tx.length)return;
+  let done={};try{done=JSON.parse(localStorage.getItem('av-done'))||{}}catch{}
+  const L=calc().list,J=[...(L.some(p=>p.cur==='USD')?[['_fx']]:[]),['_spx','SPY'],...L.map(p=>[pid(p.s,p.cur),p.s+(p.cur==='CAD'?'.TRT':''),p])].filter(j=>done[j[0]]!==now());
+  if(!J.length)return;avb=true;const bad=[];let stop='';
+  const ask=async(f,a)=>{for(let i=0;;i++){
+    let R;try{R=await fetch('https://www.alphavantage.co/query?'+new URLSearchParams({function:f,...a,apikey:avk}))}catch{throw Object.assign(new Error('Alpha Vantage injoignable'),{stop:1})}
+    const j=await R.json(),n=j.Information||j.Note;if(!n)return j;
+    if(/per day/i.test(n)&&i>0||i>2)throw Object.assign(new Error('limite Alpha Vantage atteinte (25 requêtes par jour)'),{stop:1});await sleep(2000)}};
+  for(const[k,sy,p]of J){
+    say('Historique des prix…');
+    try{const q=await past(ask,k,sy);if(q&&k==='_fx'&&!(px._fx?.day>q.day))await db.doc('prices/_fx').set({p:q.p,day:q.day,at:Date.now()});if(q&&p)await setPx(p.s,p.cur,q.p,q.day,'av',true);done[k]=now();try{localStorage.setItem('av-done',JSON.stringify(done))}catch{}}
+    catch(e){if(e.stop){stop=e.message;break}bad.push(k.replace(/-(CAD|USD)$/,''))}
+    await sleep(1300)}
+  avb=false;say(stop?'Historique incomplet : '+stop+'.':bad.length?'Historique introuvable : '+bad.join(', '):'Historique à jour.')
+}
 
 /* Onglets */
 const TB=[...$('tabs').children];
@@ -499,9 +534,9 @@ $('del').onclick=async()=>{if($('del').textContent==='Supprimer'){$('del').textC
 (async()=>{
   db=window.localDb;const tm=0,err=()=>{};
   db.collection('prices').onSnapshot(s=>{px={};for(const d of s.docs){const x=d.data();if(+x.p>0)px[d.id]={p:+x.p,day:String(x.day||''),at:+x.at||0,src:String(x.src||'')}}render()},err);
-  db.collection('hist').onSnapshot(s=>{hist={};for(const d of s.docs)if(isD(d.id)){const o={};for(const[k,p]of Object.entries(d.data().p||{}))if(+p>0)o[k]=+p;hist[d.id]=o}hok=true;if(ready){draw();snap()}},()=>{});
-  db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>{const x=d.data();return{id:d.id,k:K[x.k]?x.k:'achat',s:sym(x.s),n:String(x.n||''),d:String(x.d||''),h:String(x.h||''),q:+x.q||0,p:+x.p||0,cur:x.cur==='USD'?'USD':'CAD',fx:+x.fx||0,a:+x.a||0}});ready=true;clearTimeout(tm);render();sync()},err);
-  start();rates();
+  db.collection('hist').onSnapshot(s=>{hist={};ser={};for(const d of s.docs)if(d.id.startsWith('s-')){const o={};for(const[k,p]of Object.entries(d.data().p||{}))if(isD(k)&&+p>0)o[k]=+p;ser[d.id.slice(2)]=o}else if(isD(d.id)){const o={};for(const[k,p]of Object.entries(d.data().p||{}))if(+p>0)o[k]=+p;hist[d.id]=o}hok=true;if(ready){draw();snap()}},()=>{});
+  db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>{const x=d.data();return{id:d.id,k:K[x.k]?x.k:'achat',s:sym(x.s),n:String(x.n||''),d:String(x.d||''),h:String(x.h||''),q:+x.q||0,p:+x.p||0,cur:x.cur==='USD'?'USD':'CAD',fx:+x.fx||0,a:+x.a||0}});ready=true;clearTimeout(tm);render();sync();backfill()},err);
+  start();rates();backfill();
 })();
 }
 </script>
