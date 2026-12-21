@@ -17,6 +17,8 @@ h1,h2,h3{line-height:1.25;margin:0;font-weight:600}h1{font-size:18px}h2{font-siz
 .n{font-variant-numeric:tabular-nums}.mut{color:var(--mut);font-size:14px}.up{color:var(--up)}.dn{color:var(--dn)}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .b{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ctl);background:#fff;font-weight:500}
+.i{width:20px;height:20px;fill:currentColor;flex:none}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .b:hover{background:var(--soft)}
 .b.k{background:var(--acc);border-color:var(--acc);color:#fff}.b.k:hover{background:#1646b6}.b:disabled{opacity:.5;cursor:default}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
@@ -25,6 +27,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </style>
 </head>
 <body>
+<!-- Icônes : Google Material Symbols (licence Apache 2.0) -->
+<svg hidden aria-hidden="true"><symbol id="i-upload_file" viewBox="0 -960 960 960"><path d="M452-202h60v-201l82 82 42-42-156-152-154 154 42 42 84-84v201ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"/></symbol><symbol id="i-refresh" viewBox="0 -960 960 960"><path d="M480-160q-133 0-226.5-93.5T160-480q0-133 93.5-226.5T480-800q85 0 149 34.5T740-671v-129h60v254H546v-60h168q-38-60-97-97t-137-37q-109 0-184.5 75.5T220-480q0 109 75.5 184.5T480-220q83 0 152-47.5T728-393h62q-29 105-115 169t-195 64Z"/></symbol><symbol id="i-key" viewBox="0 -960 960 960"><path d="M232-432q-20-20-20-48t20-48q20-20 48-20t48 20q20 20 20 48t-20 48q-20 20-48 20t-48-20Zm48 192q-100 0-170-70T40-480q0-100 70-170t170-70q72 0 126 34t85 103h356l113 113-167 153-88-64-88 64-75-60h-51q-25 60-78.5 98.5T280-240Zm0-60q58 0 107-38.5t63-98.5h114l54 45 88-63 82 62 85-79-51-51H450q-12-56-60-96.5T280-660q-75 0-127.5 52.5T100-480q0 75 52.5 127.5T280-300Z"/></symbol><symbol id="i-add" viewBox="0 -960 960 960"><path d="M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z"/></symbol><symbol id="i-pie_chart" viewBox="0 -960 960 960"><path d="M510-510h309q-11-122-98.5-211.5T510-819v309Zm-60 369v-678q-131 11-220.5 109T140-480q0 132 89.5 230T450-141Zm60 0q123-8 210.5-97.5T819-450H510v309Zm-30-339Zm0 400q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></symbol><symbol id="i-calendar_month" viewBox="0 -960 960 960"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-60h65v60h340v-60h65v60h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></symbol><symbol id="i-receipt_long" viewBox="0 -960 960 960"><path d="M222-80q-43.75 0-74.37-30.63Q117-141.25 117-185v-125h127v-570l59.8 60 59.8-60 59.8 60 59.8-60 59.8 60 60-60 60 60 60-60 60 60 60-60v695q0 43.75-30.62 74.37Q781.75-80 738-80H222Zm516-60q20 0 32.5-12.5T783-185v-595H304v470h389v125q0 20 12.5 32.5T738-140ZM357-622v-60h240v60H357Zm0 134v-60h240v60H357Zm333-134q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9Zm0 129q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9ZM221-140h412v-110H177v65q0 20 12.65 32.5T221-140Zm-44 0v-110 110Z"/></symbol><symbol id="i-trending_up" viewBox="0 -960 960 960"><path d="m123-240-43-43 292-291 167 167 241-241H653v-60h227v227h-59v-123L538-321 371-488 123-240Z"/></symbol><symbol id="i-trending_down" viewBox="0 -960 960 960"><path d="M653-240v-60h127L539-541 372-374 80-665l43-43 248 248 167-167 283 283v-123h59v227H653Z"/></symbol><symbol id="i-keyboard_arrow_down" viewBox="0 -960 960 960"><path d="M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z"/></symbol><symbol id="i-add_circle" viewBox="0 -960 960 960"><path d="M453-280h60v-166h167v-60H513v-174h-60v174H280v60h173v166Zm27.27 200q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/></symbol><symbol id="i-do_not_disturb_on" viewBox="0 -960 960 960"><path d="M280-453h400v-60H280v60ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></symbol><symbol id="i-payments" viewBox="0 -960 960 960"><path d="M540-420q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM220-280q-24.75 0-42.37-17.63Q160-315.25 160-340v-400q0-24.75 17.63-42.38Q195.25-800 220-800h640q24.75 0 42.38 17.62Q920-764.75 920-740v400q0 24.75-17.62 42.37Q884.75-280 860-280H220Zm100-60h440q0-42 29-71t71-29v-200q-42 0-71-29t-29-71H320q0 42-29 71t-71 29v200q42 0 71 29t29 71Zm480 180H100q-24.75 0-42.37-17.63Q40-195.25 40-220v-460h60v460h700v60ZM220-340v-400 400Z"/></symbol><symbol id="i-paid" viewBox="0 -960 960 960"><path d="M451-193h55v-52q61-7 95-37.5t34-81.5q0-51-29-83t-98-61q-58-24-84-43t-26-51q0-31 22.5-49t61.5-18q30 0 52 14t37 42l48-23q-17-35-45-55t-66-24v-51h-55v51q-51 7-80.5 37.5T343-602q0 49 30 78t90 54q67 28 92 50.5t25 55.5q0 32-26.5 51.5T487-293q-39 0-69.5-22T375-375l-51 17q21 46 51.5 72.5T451-247v54Zm29 113q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></symbol><symbol id="i-check" viewBox="0 -960 960 960"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></symbol><symbol id="i-close" viewBox="0 -960 960 960"><path d="m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/></symbol><symbol id="i-delete" viewBox="0 -960 960 960"><path d="M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-41v-60h188v-30h264v30h188v60h-41v570q0 24-18 42t-42 18H261Zm438-630H261v570h438v-570ZM367-266h60v-399h-60v399Zm166 0h60v-399h-60v399ZM261-750v570-570Z"/></symbol><symbol id="i-edit" viewBox="0 -960 960 960"><path d="M180-180h44l472-471-44-44-472 471v44Zm-60 60v-128l575-574q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L248-120H120Zm659-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z"/></symbol></svg>
 <style>
 .top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding-block:8px}
 .top .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -36,8 +40,8 @@ body.drag{outline:4px dashed var(--acc);outline-offset:-8px}
 <header class="top"><div class="w">
   <h1>Mes actions</h1>
   <div class="acts">
-    <button class="b" id="key" type="button">Clés</button>
-    <button class="b k" id="imp" type="button">Importer</button>
+    <button class="b" id="key" type="button" aria-label="Clés de données"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><span>Clés</span></button>
+    <button class="b k" id="imp" type="button"><svg class="i" aria-hidden="true"><use href="#i-upload_file"/></svg><span>Importer</span></button>
     <input id="file" type="file" accept="image/*,.pdf,.csv,.txt" multiple hidden>
   </div>
 </div></header>
@@ -48,7 +52,7 @@ main{padding-block:24px 72px}
 .hero .lb{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--mut)}
 #st.on{color:var(--up);font-weight:500}#st.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px}
 .big{font-size:clamp(40px,11vw,52px);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:4px 0 2px}
-.gain{font-weight:600;min-height:24px}.gain span{color:var(--mut);font-weight:400}
+.gain .i{vertical-align:-4px;margin-right:6px}.gain{font-weight:600;min-height:24px}.gain span{color:var(--mut);font-weight:400}
 #ch{display:block;width:100%;height:clamp(260px,68vw,380px);touch-action:pan-y;margin-top:16px;cursor:crosshair}
 #ch text{font:13px Inter,sans-serif;fill:var(--mut)}
 #cap{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
@@ -59,18 +63,19 @@ main{padding-block:24px 72px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin:24px 0 0}
 dt{font-size:14px;color:var(--mut)}dd{margin:0;font-weight:600}
 .tabs{scroll-margin-top:72px;display:flex;border-bottom:1px solid var(--line);margin-top:40px}
-.tabs button{flex:1;min-height:48px;padding:0 8px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-weight:500;color:var(--mut)}
+.rt{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.rt b{font-size:22px;font-weight:700}.sl{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.sl b{font-weight:600}.sl small{display:block;font-size:14px;color:var(--mut)}.sl>:last-child{text-align:right;flex:none;font-weight:600}.sl>:last-child small{font-weight:400;color:inherit}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;flex:1 1 auto;min-height:60px;padding:8px 4px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-weight:500;color:var(--mut)}
 .tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}
 .p{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:12px;align-items:center;padding:14px 0;min-height:64px}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:12px;align-items:center;padding:14px 0;min-height:64px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
-details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+summary>.i{transition:transform .15s;color:var(--mut)}details[open]>summary>.i{transform:rotate(180deg)}
 summary:hover,.t:hover{background:var(--soft)}
-.p b,.t b{font-weight:600;display:block}.p summary>:nth-child(2){text-align:right}.p small,.t small{display:block;font-size:14px;color:var(--mut)}.p small.up{color:var(--up)}.p small.dn{color:var(--dn)}
+.p b,.t b{font-weight:600}.p b{display:block}.p summary>:nth-child(2){text-align:right}.p small,.t small{display:block;font-size:14px;color:var(--mut)}.p small.up{color:var(--up)}.p small.dn{color:var(--dn)}
 .p dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:0;padding:4px 0 18px}
 .p dd{font-weight:500}
-.t{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;min-height:64px}.t>span:last-child{font-weight:600;flex:none}
+.t{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;min-height:64px}.t>span:nth-child(2){flex:1}.ti{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e9effc;color:var(--acc);flex:none}.ti.vente{background:var(--soft);color:var(--mut)}.ti.dividende{background:#e6f4ec;color:var(--up)}
+.t>span:last-child{font-weight:600;flex:none}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-weight:500;color:var(--mut);text-align:right;padding:14px 0 8px;border-bottom:1px solid var(--line)}
 td{text-align:right;padding:14px 0;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:600}
@@ -78,11 +83,12 @@ td{text-align:right;padding:14px 0;border-bottom:1px solid var(--line)}th:first-
 #emp{max-width:460px;margin:8vh auto 0;text-align:center}#emp h2{font-size:24px}#emp p{color:var(--mut);margin:12px 0 24px}#emp .acts{justify-content:center}
 body:not(.empty) #emp,body.empty .grid,body.empty .foot{display:none}
 .foot{margin-top:40px}
+@media(max-width:480px){#ref span,#key span{display:none}#ref,#key{width:44px;padding:0}}
 @media(min-width:940px){.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:64px;align-items:start}.hero{position:sticky;top:88px}.tabs{margin-top:0}}
 </style>
 <main class="w">
   <div id="emp"><h2>Suis tes actions Wealthsimple</h2><p>Importe une capture d'un ordre complété, ou ton relevé en CSV ou en PDF. Tu confirmes les transactions avant de les enregistrer.</p>
-    <div class="acts"><button class="b k" id="imp2" type="button">Importer un relevé</button><button class="b" id="add2" type="button">Ajouter à la main</button></div></div>
+    <div class="acts"><button class="b k" id="imp2" type="button"><svg class="i" aria-hidden="true"><use href="#i-upload_file"/></svg><span>Importer un relevé</span></button><button class="b" id="add2" type="button"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span>Ajouter à la main</span></button></div></div>
   <div class="grid">
     <section class="hero" aria-label="Portefeuille">
       <div class="lb"><span id="lbl">Valeur totale</span><span id="st"></span></div>
@@ -94,13 +100,14 @@ body:not(.empty) #emp,body.empty .grid,body.empty .foot{display:none}
       <dl class="facts n" id="facts"></dl>
     </section>
     <section aria-label="Détails">
-      <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" id="t-pos" aria-controls="p-pos" aria-selected="true">Positions</button><button type="button" role="tab" id="t-ys" aria-controls="p-ys" aria-selected="false" tabindex="-1">Par année</button><button type="button" role="tab" id="t-tx" aria-controls="p-tx" aria-selected="false" tabindex="-1">Transactions</button></div>
+      <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" id="t-pos" aria-controls="p-pos" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-pie_chart"/></svg>Positions</button><button type="button" role="tab" id="t-re" aria-controls="p-re" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-paid"/></svg>Réalisé</button><button type="button" role="tab" id="t-ys" aria-controls="p-ys" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-calendar_month"/></svg>Par année</button><button type="button" role="tab" id="t-tx" aria-controls="p-tx" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-receipt_long"/></svg>Transactions</button></div>
       <div id="p-pos" role="tabpanel" aria-labelledby="t-pos"><div id="pos" class="n"></div></div>
+      <div id="p-re" role="tabpanel" aria-labelledby="t-re" hidden><div id="re" class="n"></div></div>
       <div id="p-ys" role="tabpanel" aria-labelledby="t-ys" hidden><div id="ys" class="n"></div></div>
-      <div id="p-tx" role="tabpanel" aria-labelledby="t-tx" hidden><div id="tx" class="n"></div><button class="b" id="add" type="button">Ajouter une transaction</button></div>
+      <div id="p-tx" role="tabpanel" aria-labelledby="t-tx" hidden><div id="tx" class="n"></div><button class="b" id="add" type="button"><svg class="i" aria-hidden="true"><use href="#i-add"/></svg><span>Ajouter une transaction</span></button></div>
     </section>
   </div>
-  <div class="foot"><button class="b" id="wipe" type="button">Tout effacer</button></div>
+  <div class="foot"><button class="b" id="wipe" type="button"><svg class="i" aria-hidden="true"><use href="#i-delete"/></svg><span>Tout effacer</span></button></div>
 </main>
 
 <style>
@@ -112,7 +119,7 @@ body:not(.empty) #emp,body.empty .grid,body.empty .foot{display:none}
 </style>
 <dialog id="rev" aria-labelledby="rt"><h2 id="rt">Transactions trouvées</h2>
   <ul class="rl n" id="rl"></ul><p id="rbad" role="alert"></p>
-  <div class="acts"><button class="b k" id="rok" type="button">Enregistrer</button><button class="b" id="rno" type="button">Annuler</button></div>
+  <div class="acts"><button class="b k" id="rok" type="button"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Enregistrer</span></button><button class="b" id="rno" type="button"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg><span>Annuler</span></button></div>
 </dialog>
 
 <style>
@@ -134,14 +141,14 @@ form .acts{grid-column:1/-1;margin-top:6px}#ferr{grid-column:1/-1;margin:0;color
   <label>Devise du titre<select id="fc"><option value="CAD">CAD (Toronto)</option><option value="USD">USD (États-Unis)</option></select></label>
   <label style="grid-column:1/-1">Total en $ CA<input id="fa" inputmode="decimal"></label>
   <p id="ferr" role="alert"></p>
-  <div class="acts"><button class="b k" type="submit">Enregistrer</button><button class="b" id="fx" type="button">Fermer</button><button class="b" id="del" type="button">Supprimer</button></div>
+  <div class="acts"><button class="b k" type="submit"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Enregistrer</span></button><button class="b" id="fx" type="button"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg><span>Fermer</span></button><button class="b" id="del" type="button"><svg class="i" aria-hidden="true"><use href="#i-delete"/></svg><span>Supprimer</span></button></div>
 </form></dialog>
 
 <dialog id="kd" aria-labelledby="kt"><h2 id="kt">Clés de données</h2>
 <p class="mut">Deux clés gratuites, gardées dans ce navigateur seulement. Un champ laissé vide garde la clé déjà enregistrée.</p>
 <form id="kf"><label style="grid-column:1/-1"><span><a href="https://finnhub.io/register" target="_blank" rel="noopener">Finnhub</a> : prix en direct</span><input id="kv" type="password" autocomplete="off"></label>
 <label style="grid-column:1/-1"><span><a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener">Alpha Vantage</a> : courbe quotidienne depuis tes achats</span><input id="ka" type="password" autocomplete="off"></label>
-<div class="acts"><button class="b k" type="submit">Connecter</button><button class="b" id="kx" type="button">Fermer</button></div></form></dialog>
+<div class="acts"><button class="b k" type="submit"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Connecter</span></button><button class="b" id="kx" type="button"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg><span>Fermer</span></button></div></form></dialog>
 <script>
 {
 /* Données gardées dans ce navigateur */
@@ -165,6 +172,7 @@ const qf=v=>v.toLocaleString('fr-CA',{maximumFractionDigits:6});
 const now=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const isD=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(new Date(s+'T12:00'));
 const df=s=>isD(s)?new Date(s+'T12:00').toLocaleDateString('fr-CA',{day:'numeric',month:'short',year:'numeric'}):'—';
+const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`,TI={achat:'add_circle',vente:'do_not_disturb_on',dividende:'payments'};
 const K={achat:'Achat',vente:'Vente',dividende:'Dividende'};
 const sym=s=>String(s||'').toUpperCase().replace(/\.(TO|TRT)$/,'').replace(/[^A-Z0-9.\-]/g,'').slice(0,12);
 const pid=(s,c)=>s+'-'+c;
@@ -173,33 +181,36 @@ let sT;const say=t=>{$('msg').textContent=t||'';clearTimeout(sT);if(t&&!t.endsWi
 let tot=0,opened=new Set(),tx=[],px={},db=null,ready=false,edit=null,rev=null,busy=false;
 
 function calc(){
-  const P={};let real=0,div=0;
+  const P={},sales=[];let real=0,div=0;
   for(const t of [...tx].sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h)||(a.k==='vente')-(b.k==='vente'))){
     if(t.k==='dividende'){div+=t.a;continue}
     const p=P[pid(t.s,t.cur)]??={s:t.s,cur:t.cur,q:0,c:0,n:''};if(t.n)p.n=t.n;
     if(t.k==='achat'){p.q+=t.q;p.c+=t.a}
-    else{const x=Math.min(t.q,p.q),c=p.q?p.c*x/p.q:0;real+=t.a-c;p.c-=c;p.q-=x}
+    else{const x=Math.min(t.q,p.q),c=p.q?p.c*x/p.q:0;real+=t.a-c;p.c-=c;p.q-=x;sales.push({t,c,g:t.a-c})}
   }
   const list=Object.values(P).filter(p=>p.q>1e-6);
   const used=tx.filter(t=>t.fx).sort((a,b)=>a.d.localeCompare(b.d)).at(-1);
   const fx=px._fx?.p||(used?used.fx/1.015:0);
   for(const p of list){const q=px[pid(p.s,p.cur)];p.px=q;p.v=q&&(p.cur==='CAD'||fx)?p.q*q.p*(p.cur==='USD'?fx:1):null}
-  return{list,real,div,fx}
+  return{list,real,div,fx,sales}
 }
 function render(){
   if(!ready)return;
-  const{list,real,div,fx}=calc(),C=list.reduce((s,p)=>s+p.c,0),V=list.reduce((s,p)=>s+(p.v??p.c),0),g=V-C;
+  const{list,real,div,fx,sales}=calc(),C=list.reduce((s,p)=>s+p.c,0),V=list.reduce((s,p)=>s+(p.v??p.c),0),g=V-C;
   tot=V;document.body.classList.toggle('empty',!tx.length);
-  const f=[];if(list.length)f.push(['Investi',money(C)],['Gain non réalisé',sg(g)]);if(Math.abs(real)>.004)f.push(['Gain réalisé',sg(real)]);if(div)f.push(['Dividendes',money(div)]);
+  const f=[];if(list.length)f.push(['Investi',money(C)],['Gain non réalisé',sg(g)]);f.push(['Gain réalisé',sales.length?sg(real):money(0)]);if(div)f.push(['Dividendes',money(div)]);
   if(fx&&list.some(p=>p.cur==='USD'))f.push(['Taux USD/CAD',fx.toLocaleString('fr-CA',{maximumFractionDigits:4})]);
   $('facts').innerHTML=f.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
   list.sort((a,b)=>(b.v??b.c)-(a.v??a.c));
-  const H=list.map(p=>{const d=p.v==null?null:p.v-p.c,k=pid(p.s,p.cur);return `<details class="p" data-k="${esc(k)}" ${opened.has(k)?'open':''}><summary><span><b>${esc(p.s)}</b><small data-f>${esc(p.n||qf(p.q)+' actions')}</small></span><span><b data-f>${p.v==null?'—':esc(money(p.v))}</b><small data-f class="${d<0?'dn':'up'}">${d==null?'':esc(sg(d))+' ('+esc(pct(p.c?d/p.c:0))+')'}</small></span></summary>
+  const H=list.map(p=>{const d=p.v==null?null:p.v-p.c,k=pid(p.s,p.cur);return `<details class="p" data-k="${esc(k)}" ${opened.has(k)?'open':''}><summary><span><b>${esc(p.s)}</b><small data-f>${esc(p.n||qf(p.q)+' actions')}</small></span><span><b data-f>${p.v==null?'—':esc(money(p.v))}</b><small data-f class="${d<0?'dn':'up'}">${d==null?'':esc(sg(d))+' ('+esc(pct(p.c?d/p.c:0))+')'}</small></span>${ic('keyboard_arrow_down')}</summary>
     <dl><div><dt>Quantité</dt><dd data-f>${esc(qf(p.q))}</dd></div><div><dt>Part du portefeuille</dt><dd data-f>${V?Math.round((p.v??p.c)/V*100):0} %</dd></div><div><dt>Coût moyen</dt><dd data-f>${esc(money(p.c/p.q))}</dd></div><div><dt>Prix actuel</dt><dd data-f>${p.px?esc(money(p.px.p,p.cur)):'—'}</dd></div><div style="grid-column:1/-1" class="mut" data-f>${p.px?'Prix du '+esc(p.px.at&&p.px.day===now()?df(p.px.day)+', '+new Date(p.px.at).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):df(p.px.day))+(p.px.src?.startsWith('≈')?'<br>Estimé : '+esc(p.px.src.slice(2)):''):''}</div></dl></details>`}).join('')||'<div class="no">Aucune position ouverte.</div>',box=$('pos'),tp=document.createElement('template');tp.innerHTML=H;
   const ks=e=>[...e.querySelectorAll('.p')].map(x=>x.dataset.k).join();
   if(ks(box)&&ks(box)===ks(tp.content)){const A=box.querySelectorAll('[data-f]'),B=tp.content.querySelectorAll('[data-f]');A.forEach((a,i)=>{if(a.innerHTML!==B[i].innerHTML)a.innerHTML=B[i].innerHTML;if(a.className!==B[i].className)a.className=B[i].className})}else box.innerHTML=H;
   if(!$('st').dataset.live){const dd=list.map(p=>p.px?.day).filter(isD).sort();$('st').textContent=dd.length?'Prix du '+df(dd[0]):''}
-  const TH=[...tx].sort((a,b)=>(b.d+b.h).localeCompare(a.d+a.h)).map(t=>`<button class="t" type="button" data-id="${esc(t.id)}"><span>${K[t.k]} · <b>${esc(t.s)}</b><small>${esc(df(t.d))}${t.k!=='dividende'?' · '+esc(qf(t.q))+' × '+esc(money(t.p,t.cur)):''}</small></span><span>${esc(money(t.a))}</span></button>`).join('')||'<div class="no">Aucune transaction.</div>';if($('tx').dataset.h!==TH){$('tx').dataset.h=TH;$('tx').innerHTML=TH}
+  const tn=v=>v<0?'dn':'up';
+  $('re').innerHTML=sales.length?`<div class="rt"><span>Gain réalisé total</span><b class="${tn(real)}">${esc(sg(real))}</b></div>`+[...sales].reverse().map(({t,c,g})=>`<div class="sl"><span><b>${esc(t.s)}</b><small>Vendu le ${esc(df(t.d))} · ${esc(qf(t.q))} × ${esc(money(t.p,t.cur))}</small><small>Reçu ${esc(money(t.a))} − coût ${esc(money(c))}</small></span><span class="${tn(g)}">${esc(sg(g))}<small>${c>0?esc(pct(g/c)):''}</small></span></div>`).join(''):'<div class="no">Aucune vente. Quand tu vends, le montant reçu moins ton coût moyen s’affiche ici.</div>';
+  if(div)$('re').innerHTML+=`<div class="sl"><span>Dividendes reçus</span><span class="up">${esc(sg(div))}</span></div>`;
+  const TH=[...tx].sort((a,b)=>(b.d+b.h).localeCompare(a.d+a.h)).map(t=>`<button class="t" type="button" data-id="${esc(t.id)}"><span class="ti ${t.k}">${ic(TI[t.k])}</span><span>${K[t.k]} · <b>${esc(t.s)}</b><small>${esc(df(t.d))}${t.k!=='dividende'?' · '+esc(qf(t.q))+' × '+esc(money(t.p,t.cur)):''}</small></span><span>${esc(money(t.a))}</span></button>`).join('')||'<div class="no">Aucune transaction.</div>';if($('tx').dataset.h!==TH){$('tx').dataset.h=TH;$('tx').innerHTML=TH}
   draw();snap()
 }
 
@@ -284,7 +295,7 @@ function draw(){
     const n=Q.length,h=[],m=[],t=[];for(let i=0;i<n-1;i++){h[i]=Q[i+1][0]-Q[i][0];m[i]=(Q[i+1][1]-Q[i][1])/h[i]}
     for(let i=0;i<n;i++)t[i]=n<2?0:i===0?m[0]:i===n-1?m[n-2]:m[i-1]*m[i]<=0?0:3*(h[i-1]+h[i])/((2*h[i]+h[i-1])/m[i-1]+(h[i]+2*h[i-1])/m[i]);
     let d='M'+Q[0].map(v=>v.toFixed(1)).join(' ');for(let i=0;i<n-1;i++){const c=h[i]/3;d+='C'+[Q[i][0]+c,Q[i][1]+t[i]*c,Q[i+1][0]-c,Q[i+1][1]-t[i+1]*c,Q[i+1][0],Q[i+1][1]].map(v=>v.toFixed(1)).join(' ')}return d};
-  const path=k=>pts.map((p,i)=>(i?'L':'M')+X(p.d).toFixed(1)+' '+Yy(p[k]).toFixed(1)).join('');
+  const path=k=>pts.map((p,i)=>i?'H'+X(p.d).toFixed(1)+'V'+Yy(p[k]).toFixed(1):'M'+X(p.d).toFixed(1)+' '+Yy(p[k]).toFixed(1)).join('');
   o+=`<path d="${curve('v')}L${X(e)} ${H-mb}L${X(pts[0].d)} ${H-mb}Z" fill="var(--acc)" opacity=".08"/><path d="${path('net')}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/><path d="${curve('b')}" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linejoin="round"/><path d="${curve('v')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>`;
   const z=pts.at(-1);o+=`<g id="cu"><line y1="${mt}" y2="${H-mb}" stroke="var(--ink)" opacity=".35"/><circle r="5" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/></g>`;
   $('ch').innerHTML=o;const hv=G?.hv;G={pts,X,Yy,z,per};if(hv!=null)hover(hv);else mark(z);
@@ -293,7 +304,7 @@ function draw(){
 function mark(p){
   if(!G||!p)return;const g=$('cu'),x=G.X(p.d);g.children[0].setAttribute('x1',x);g.children[0].setAttribute('x2',x);g.children[1].setAttribute('cx',x);g.children[1].setAttribute('cy',G.Yy(p.v));
   const h=G.hv!=null,q=G.per;$('spl').lastChild.textContent='S&P 500 '+(h?money(p.b):q.b==null?'':pct(q.b));$('lbl').textContent=h?df(nd(Math.ceil(p.d)))+(p.d%1?' à l’ouverture':''):'Valeur totale';$('val').textContent=money(h?p.v:tot);
-  $('gain').className='gain n '+(h?'':q.g<0?'dn':'up');$('gain').innerHTML=h?'<span>Investi '+esc(money(p.net))+'</span>':(q.g<0?'▼ ':'▲ ')+esc(sg(q.g))+(q.r==null?'':' ('+esc(pct(q.r))+')')+' <span>'+q.t+'</span>'
+  $('gain').className='gain n '+(h?'':q.g<0?'dn':'up');$('gain').innerHTML=h?'<span>Investi '+esc(money(p.net))+'</span>':ic(q.g<0?'trending_down':'trending_up')+esc(sg(q.g))+(q.r==null?'':' ('+esc(pct(q.r))+')')+' <span>'+q.t+'</span>'
 }
 function hover(x){G.hv=x;mark(G.pts.reduce((a,b)=>Math.abs(G.X(b.d)-x)<Math.abs(G.X(a.d)-x)?b:a))}
 const hov=e=>{if(G)hover(e.clientX-$('ch').getBoundingClientRect().left)},out=()=>{if(G){G.hv=null;mark(G.z)}};
@@ -419,7 +430,7 @@ async function read(files){
   }catch(e){say('Import impossible : '+(e.message||e.code))}
   busy=false;$('imp').disabled=false;const W=await wk.catch(()=>null);wk=Promise.resolve(null);W?.terminate()
 }
-function cnt(){const n=[...rev.T,...rev.Q].filter(x=>x.on).length;$('rok').textContent=n?'Enregistrer ('+n+')':'Enregistrer';$('rok').disabled=!n}
+function cnt(){const n=[...rev.T,...rev.Q].filter(x=>x.on).length;$('rok').lastChild.textContent=n?'Enregistrer ('+n+')':'Enregistrer';$('rok').disabled=!n}
 function drawRev(){
   const R=$('rev');if(!rev){if(R.open)R.close();return}$('rbad').textContent='';cnt();if(!R.open)R.showModal();
   $('rl').innerHTML=rev.T.map((t,i)=>`<li><label><input type="checkbox" data-a="T" data-i="${i}" ${t.on?'checked':''}><span>${K[t.k]} · <b>${esc(t.s)}</b><small>${esc(df(t.d))}${t.k!=='dividende'?' · '+esc(qf(t.q))+' × '+esc(money(t.p,t.cur)):''}${t.dup?' · <em>déjà inscrite</em>':''}${t.odd?' · <em>total à vérifier</em>':''}</small></span><b>${esc(money(t.a))}</b></label></li>`).join('')
@@ -489,7 +500,7 @@ function start(){
 }
 setInterval(()=>{if(key&&ws&&document.visibilityState==='visible')quotes(gen)},60000);
 setInterval(rates,36e5);
-$('wipe').onclick=e=>{const b=e.target;if(b.dataset.c){localStorage.removeItem('mes-actions-v2');location.reload()}else{b.dataset.c=1;b.textContent='Confirmer : tout effacer ?';setTimeout(()=>{delete b.dataset.c;b.textContent='Tout effacer'},4000)}};
+$('wipe').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){localStorage.removeItem('mes-actions-v2');location.reload()}else{b.dataset.c=1;b.lastChild.textContent='Confirmer : tout effacer ?';setTimeout(()=>{delete b.dataset.c;b.lastChild.textContent='Tout effacer'},4000)}};
 $('key').onclick=()=>{$('kv').value=$('ka').value='';$('kd').showModal()};$('kx').onclick=()=>$('kd').close();
 $('kf').onsubmit=e=>{e.preventDefault();const v=$('kv').value.trim(),a=$('ka').value.trim();$('kv').value=$('ka').value='';$('kd').close();
   if(a){avk=a;try{localStorage.setItem('av-key',a);localStorage.removeItem('av-done2')}catch{}backfill()}
@@ -516,7 +527,7 @@ async function backfill(){
 const TB=[...$('tabs').children];
 function tab(b,fo){for(const x of TB){const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on}if(fo)b.focus()}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab(b);if($('tabs').getBoundingClientRect().top>innerHeight*.55)$('tabs').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('tabs').onkeydown=e=>{const i=TB.indexOf(e.target),k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k&&i>=0){e.preventDefault();tab(TB[(i+k+3)%3],1)}};
+$('tabs').onkeydown=e=>{const i=TB.indexOf(e.target),k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k&&i>=0){e.preventDefault();tab(TB[(i+k+TB.length)%TB.length],1)}};
 $('pos').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)opened[e.target.open?'add':'delete'](k)},true);
 
 /* Ajout et modification */
@@ -524,7 +535,7 @@ const FI=['fk','fs','fq','fd','fp','fc','fa'];
 function open(t){edit=t?.id||null;$('dt').textContent=t?'Modifier la transaction':'Ajouter une transaction';
   const s=v=>v?String(v).replace('.',','):'';
   $('fk').value=t?.k||'achat';$('fs').value=t?.s||'';$('fq').value=s(t?.q);$('fd').value=t?.d||now();$('fp').value=s(t?.p);$('fc').value=t?.cur||'CAD';$('fa').value=s(t?.a);
-  $('del').hidden=!t;$('del').textContent='Supprimer';$('ferr').textContent='';$('dlg').showModal()}
+  $('del').hidden=!t;$('del').lastChild.textContent='Supprimer';$('ferr').textContent='';$('dlg').showModal()}
 $('add').onclick=$('add2').onclick=()=>open();$('fx').onclick=()=>$('dlg').close();
 $('tx').onclick=e=>{const b=e.target.closest('.t');if(b)open(tx.find(t=>t.id===b.dataset.id))};
 const auto=()=>{const q=num($('fq').value),p=num($('fp').value);if(!edit&&$('fc').value==='CAD'&&q>0&&p>0)$('fa').value=(q*p).toFixed(2).replace('.',',')};
@@ -533,9 +544,10 @@ $('f').onsubmit=async e=>{e.preventDefault();
   const o=tx.find(t=>t.id===edit),t={...(o||{}),k:$('fk').value,s:sym($('fs').value),d:$('fd').value,q:num($('fq').value)||0,p:num($('fp').value)||0,cur:$('fc').value,a:num($('fa').value)||0};
   if(o&&o.s!==t.s)t.n='';
   if(!t.s||!isD(t.d)||!(t.a>0)||(t.k!=='dividende'&&!(t.q>0&&t.p>0)))return $('ferr').textContent='Remplis le titre, la date, la quantité, le prix et le total.';
+  if(t.k==='vente'){const q=tx.filter(x=>x.id!==edit&&x.s===t.s&&x.cur===t.cur&&x.d<=t.d).reduce((a,x)=>a+(x.k==='achat'?x.q:x.k==='vente'?-x.q:0),0);if(t.q>q+1e-4)return $('ferr').textContent='À cette date, tu as '+qf(Math.max(0,q))+' action de '+t.s+'. Vérifie la quantité ou ajoute l’achat manquant.'}
   if(!db)return $('ferr').textContent='Données indisponibles.';
   try{await db.doc('tx/'+(edit||uid())).set(bare(t));if(t.k!=='dividende')await setPx(t.s,t.cur,t.p,t.d,'saisie');$('dlg').close();say('Transaction enregistrée.')}catch(x){$('ferr').textContent='Refusé : '+(x.message||x.code)}};
-$('del').onclick=async()=>{if($('del').textContent==='Supprimer'){$('del').textContent='Confirmer ?';return}
+$('del').onclick=async()=>{if($('del').textContent==='Supprimer'){$('del').lastChild.textContent='Confirmer ?';return}
   try{await db.doc('tx/'+edit).delete();$('dlg').close();say('Transaction supprimée.')}catch(x){$('ferr').textContent='Refusé : '+(x.message||x.code)}};
 
 (async()=>{
