@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes actions en direct</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Fond blanc en tout temps, une seule police, un accent bleu, espacements par multiples de 8 */
+:root{color-scheme:light;--bg:#fff;--ink:#14181f;--mut:#596270;--line:#e2e5ea;--soft:#f5f6f8;--ctl:#878f9b;--acc:#1a56db;--dn:#b91c1c;--up:#0b6b3a;--pink:#f5a8c4}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff}
+body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0;font-weight:600}h1{font-size:18px}h2{font-size:20px}
+.w{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
+.n{font-variant-numeric:tabular-nums}.mut{color:var(--mut);font-size:14px}.up{color:var(--up)}.dn{color:var(--dn)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.b{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ctl);background:#fff;font-weight:500}
+.i{width:20px;height:20px;fill:currentColor;flex:none}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.b:hover{background:var(--soft)}
+.b.k{background:var(--acc);border-color:var(--acc);color:#fff}.b.k:hover{background:#1646b6}.b:disabled{opacity:.5;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Icônes : Google Material Symbols (licence Apache 2.0) -->
+<svg hidden aria-hidden="true"><symbol id="i-upload_file" viewBox="0 -960 960 960"><path d="M452-202h60v-201l82 82 42-42-156-152-154 154 42 42 84-84v201ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h361l219 219v521q0 24-18 42t-42 18H220Zm331-554v-186H220v680h520v-494H551ZM220-820v186-186 680-680Z"/></symbol><symbol id="i-refresh" viewBox="0 -960 960 960"><path d="M480-160q-133 0-226.5-93.5T160-480q0-133 93.5-226.5T480-800q85 0 149 34.5T740-671v-129h60v254H546v-60h168q-38-60-97-97t-137-37q-109 0-184.5 75.5T220-480q0 109 75.5 184.5T480-220q83 0 152-47.5T728-393h62q-29 105-115 169t-195 64Z"/></symbol><symbol id="i-key" viewBox="0 -960 960 960"><path d="M232-432q-20-20-20-48t20-48q20-20 48-20t48 20q20 20 20 48t-20 48q-20 20-48 20t-48-20Zm48 192q-100 0-170-70T40-480q0-100 70-170t170-70q72 0 126 34t85 103h356l113 113-167 153-88-64-88 64-75-60h-51q-25 60-78.5 98.5T280-240Zm0-60q58 0 107-38.5t63-98.5h114l54 45 88-63 82 62 85-79-51-51H450q-12-56-60-96.5T280-660q-75 0-127.5 52.5T100-480q0 75 52.5 127.5T280-300Z"/></symbol><symbol id="i-add" viewBox="0 -960 960 960"><path d="M450-450H200v-60h250v-250h60v250h250v60H510v250h-60v-250Z"/></symbol><symbol id="i-pie_chart" viewBox="0 -960 960 960"><path d="M510-510h309q-11-122-98.5-211.5T510-819v309Zm-60 369v-678q-131 11-220.5 109T140-480q0 132 89.5 230T450-141Zm60 0q123-8 210.5-97.5T819-450H510v309Zm-30-339Zm0 400q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></symbol><symbol id="i-calendar_month" viewBox="0 -960 960 960"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-60h65v60h340v-60h65v60h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></symbol><symbol id="i-receipt_long" viewBox="0 -960 960 960"><path d="M222-80q-43.75 0-74.37-30.63Q117-141.25 117-185v-125h127v-570l59.8 60 59.8-60 59.8 60 59.8-60 59.8 60 60-60 60 60 60-60 60 60 60-60v695q0 43.75-30.62 74.37Q781.75-80 738-80H222Zm516-60q20 0 32.5-12.5T783-185v-595H304v470h389v125q0 20 12.5 32.5T738-140ZM357-622v-60h240v60H357Zm0 134v-60h240v60H357Zm333-134q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9Zm0 129q-12 0-21-9t-9-21q0-12 9-21t21-9q12 0 21 9t9 21q0 12-9 21t-21 9ZM221-140h412v-110H177v65q0 20 12.65 32.5T221-140Zm-44 0v-110 110Z"/></symbol><symbol id="i-trending_up" viewBox="0 -960 960 960"><path d="m123-240-43-43 292-291 167 167 241-241H653v-60h227v227h-59v-123L538-321 371-488 123-240Z"/></symbol><symbol id="i-trending_down" viewBox="0 -960 960 960"><path d="M653-240v-60h127L539-541 372-374 80-665l43-43 248 248 167-167 283 283v-123h59v227H653Z"/></symbol><symbol id="i-keyboard_arrow_down" viewBox="0 -960 960 960"><path d="M480-344 240-584l43-43 197 197 197-197 43 43-240 240Z"/></symbol><symbol id="i-add_circle" viewBox="0 -960 960 960"><path d="M453-280h60v-166h167v-60H513v-174h-60v174H280v60h173v166Zm27.27 200q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/></symbol><symbol id="i-do_not_disturb_on" viewBox="0 -960 960 960"><path d="M280-453h400v-60H280v60ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></symbol><symbol id="i-payments" viewBox="0 -960 960 960"><path d="M540-420q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM220-280q-24.75 0-42.37-17.63Q160-315.25 160-340v-400q0-24.75 17.63-42.38Q195.25-800 220-800h640q24.75 0 42.38 17.62Q920-764.75 920-740v400q0 24.75-17.62 42.37Q884.75-280 860-280H220Zm100-60h440q0-42 29-71t71-29v-200q-42 0-71-29t-29-71H320q0 42-29 71t-71 29v200q42 0 71 29t29 71Zm480 180H100q-24.75 0-42.37-17.63Q40-195.25 40-220v-460h60v460h700v60ZM220-340v-400 400Z"/></symbol><symbol id="i-paid" viewBox="0 -960 960 960"><path d="M451-193h55v-52q61-7 95-37.5t34-81.5q0-51-29-83t-98-61q-58-24-84-43t-26-51q0-31 22.5-49t61.5-18q30 0 52 14t37 42l48-23q-17-35-45-55t-66-24v-51h-55v51q-51 7-80.5 37.5T343-602q0 49 30 78t90 54q67 28 92 50.5t25 55.5q0 32-26.5 51.5T487-293q-39 0-69.5-22T375-375l-51 17q21 46 51.5 72.5T451-247v54Zm29 113q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/></symbol><symbol id="i-cloud_upload" viewBox="0 -960 960 960"><path d="M250-160q-86 0-148-62T40-370q0-78 49.5-137.5T217-579q20-97 94-158.5T482-799q113 0 189.5 81.5T748-522v24q72-2 122 46.5T920-329q0 69-50 119t-119 50H510q-24 0-42-18t-18-42v-258l-83 83-43-43 156-156 156 156-43 43-83-83v258h241q45 0 77-32t32-77q0-45-32-77t-77-32h-63v-84q0-89-60.5-153T478-739q-89 0-150 64t-61 153h-19q-62 0-105 43.5T100-371q0 62 43.93 106.5T250-220h140v60H250Zm230-290Z"/></symbol><symbol id="i-settings_backup_restore" viewBox="0 -960 960 960"><path d="M479.96-405Q449-405 427-427.04q-22-22.05-22-53Q405-511 427.04-533q22.05-22 53-22Q511-555 533-532.96q22 22.05 22 53Q555-449 532.96-427q-22.05 22-53 22Zm.04 285q-150 0-255-105.5T120-481h60q0 125 87.5 213T480-180q125.36 0 212.68-87.32Q780-354.64 780-480q0-125.36-87.32-212.68Q605.36-780 480-780q-69 0-129 30.5T246-667h104v60H142v-208h60v106q53-62 125.22-96.5Q399.43-840 480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Z"/></symbol><symbol id="i-check" viewBox="0 -960 960 960"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"/></symbol><symbol id="i-close" viewBox="0 -960 960 960"><path d="m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"/></symbol><symbol id="i-delete" viewBox="0 -960 960 960"><path d="M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-41v-60h188v-30h264v30h188v60h-41v570q0 24-18 42t-42 18H261Zm438-630H261v570h438v-570ZM367-266h60v-399h-60v399Zm166 0h60v-399h-60v399ZM261-750v570-570Z"/></symbol><symbol id="i-edit" viewBox="0 -960 960 960"><path d="M180-180h44l472-471-44-44-472 471v44Zm-60 60v-128l575-574q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L248-120H120Zm659-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z"/></symbol></svg>
+<style>
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding-block:8px}
+.top .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top .acts{flex-wrap:nowrap}.top .b{white-space:nowrap}
+#msg{position:fixed;z-index:20;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 32px));margin:0;padding:12px 16px;border-radius:8px;background:var(--ink);color:#fff;font-size:15px}
+#msg:empty{display:none}
+body.drag{outline:4px dashed var(--acc);outline-offset:-8px}
+</style>
+<header class="top"><div class="w">
+  <h1>Mes actions</h1>
+  <div class="acts">
+    <button class="b" id="key" type="button" aria-label="Clés de données"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><span>Clés</span></button>
+    <button class="b k" id="imp" type="button"><svg class="i" aria-hidden="true"><use href="#i-upload_file"/></svg><span>Importer</span></button>
+    <input id="file" type="file" accept="image/*,.pdf,.csv,.txt,.json" multiple hidden>
+  </div>
+</div></header>
+<p id="msg" role="status"></p>
+
+<style>
+main{padding-block:24px 72px}
+.hero .lb{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--mut)}
+#st.on{color:var(--up);font-weight:500}#st.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px}
+.big{font-size:clamp(40px,11vw,52px);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:4px 0 2px}
+.gain .i{vertical-align:-4px;margin-right:6px}.gain{font-weight:600;min-height:24px}.gain span{color:var(--mut);font-weight:400}
+#ch{display:block;width:100%;height:clamp(260px,68vw,380px);touch-action:pan-y;margin-top:16px;cursor:crosshair}
+#cap{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px}
+#cap i{display:inline-block;width:16px;border-top:3px solid var(--acc);vertical-align:middle;margin-right:6px}#cap i.sp{border-color:var(--pink)}#cap i.in{border-top:2px dashed var(--mut)}
+.yr{display:flex;gap:4px;overflow-x:auto;margin:16px 0 0;padding:4px;background:var(--soft);border-radius:10px}
+.yr button{flex:1 0 auto;min-height:44px;padding:0 12px;border-radius:8px;border:0;background:none;font-weight:500;color:var(--mut)}
+.yr button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(20 24 31/.18)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin:24px 0 0}
+dt{font-size:14px;color:var(--mut)}dd{margin:0;font-weight:600}
+.tabs{scroll-margin-top:72px;display:flex;border-bottom:1px solid var(--line);margin-top:40px}
+#rep{margin-top:32px}#rep .yr{margin:12px 0 8px}.br{padding:12px 0}.br div{display:flex;justify-content:space-between;gap:16px}.br b{font-weight:600}.br small{color:var(--mut);font-size:14px;margin-right:12px}.br i{display:block;height:8px;border-radius:4px;background:var(--soft);margin-top:8px;overflow:hidden}.br i::before{content:"";display:block;height:100%;width:var(--s);border-radius:4px;background:var(--acc)}
+.p select{min-height:44px;width:100%;padding:0 12px;border:1px solid var(--ctl);border-radius:8px;background:#fff;font-size:16px}.p label{grid-column:1/-1;font-size:14px;color:var(--mut)}.p label select{color:var(--ink);margin-top:4px}
+.rt{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.rt b{font-size:22px;font-weight:700}.sl{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.sl b{font-weight:600}.sl small{display:block;font-size:14px;color:var(--mut)}.sl>:last-child{text-align:right;flex:none;font-weight:600}.sl>:last-child small{font-weight:400;color:inherit}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;flex:1 1 auto;min-height:60px;padding:8px 4px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font-weight:500;color:var(--mut)}
+.tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}
+.p{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:12px;align-items:center;padding:14px 0;min-height:64px}
+summary::-webkit-details-marker{display:none}
+summary>.i{transition:transform .15s;color:var(--mut)}details[open]>summary>.i{transform:rotate(180deg)}
+summary:hover,.t:hover{background:var(--soft)}
+.p b,.t b{font-weight:600}.p b{display:block}.p summary>:nth-child(2){text-align:right}.p small,.t small{display:block;font-size:14px;color:var(--mut)}.p small.up{color:var(--up)}.p small.dn{color:var(--dn)}
+.p dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:0;padding:4px 0 18px}
+.p dd{font-weight:500}
+.t{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;min-height:64px}.t>span:nth-child(2){flex:1}.ti{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e9effc;color:var(--acc);flex:none}.ti.vente{background:var(--soft);color:var(--mut)}.ti.dividende{background:#e6f4ec;color:var(--up)}
+.t>span:last-child{font-weight:600;flex:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--mut);text-align:right;padding:14px 0 8px;border-bottom:1px solid var(--line)}
+td{text-align:right;padding:14px 0;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:600}
+.no{padding:24px 0;color:var(--mut)}#add{width:100%;margin-top:16px}
+#emp{max-width:460px;margin:8vh auto 0;text-align:center}#emp h2{font-size:24px}#emp p{color:var(--mut);margin:12px 0 24px}#emp .acts{justify-content:center}
+body:not(.empty) #emp,body.empty .grid,body.empty .foot{display:none}
+.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}.foot p{margin:4px 0 12px}
+@media(max-width:480px){#ref span,#key span{display:none}#ref,#key{width:44px;padding:0}}
+@media(max-width:939px){#ch{width:calc(100% + 2*max(16px,4vw));margin-inline:calc(-1*max(16px,4vw))}}
+@media(min-width:940px){.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:64px;align-items:start}.hero{position:sticky;top:88px}.tabs{margin-top:0}}
+</style>
+<main class="w">
+  <div id="emp"><h2>Suis tes actions Wealthsimple</h2><p>Importe une capture d'un ordre complété, ou ton relevé en CSV ou en PDF. Tu confirmes les transactions avant de les enregistrer.</p>
+    <div class="acts"><button class="b k" id="imp2" type="button"><svg class="i" aria-hidden="true"><use href="#i-upload_file"/></svg><span>Importer un relevé</span></button><button class="b" id="add2" type="button"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span>Ajouter à la main</span></button><button class="b" id="rs2" type="button"><svg class="i" aria-hidden="true"><use href="#i-settings_backup_restore"/></svg><span>Restaurer une sauvegarde</span></button></div></div>
+  <div class="grid">
+    <section class="hero" aria-label="Portefeuille">
+      <div class="lb"><span id="lbl">Valeur totale</span><span id="st"></span></div>
+      <div class="big n" id="val">—</div>
+      <div class="gain n" id="gain">Chargement…</div>
+      <svg id="ch" role="img" aria-label="Valeur du portefeuille, S&amp;P 500 et montant investi dans le temps"></svg>
+      <div id="cap" class="n"><span><i></i>Mes actions</span><span id="spl"><i class="sp"></i>S&amp;P 500</span><span><i class="in"></i>Investi</span></div>
+      <div class="yr" id="yr" role="group" aria-label="Période"></div>
+      <dl class="facts n" id="facts"></dl>
+    </section>
+    <section aria-label="Détails">
+      <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" id="t-pos" aria-controls="p-pos" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-pie_chart"/></svg>Positions</button><button type="button" role="tab" id="t-re" aria-controls="p-re" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-paid"/></svg>Réalisé</button><button type="button" role="tab" id="t-ys" aria-controls="p-ys" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-calendar_month"/></svg>Par année</button><button type="button" role="tab" id="t-tx" aria-controls="p-tx" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-receipt_long"/></svg>Transactions</button></div>
+      <div id="p-pos" role="tabpanel" aria-labelledby="t-pos"><div id="pos" class="n"></div>
+        <div id="rep" hidden><h2>Répartition</h2><div class="yr" id="rk" role="group" aria-label="Répartition par"><button type="button" data-r="t" aria-pressed="true">Titre</button><button type="button" data-r="s" aria-pressed="false">Secteur</button><button type="button" data-r="c" aria-pressed="false">Devise</button></div><div id="rb" class="n"></div></div></div>
+      <div id="p-re" role="tabpanel" aria-labelledby="t-re" hidden><div id="re" class="n"></div></div>
+      <div id="p-ys" role="tabpanel" aria-labelledby="t-ys" hidden><div id="ys" class="n"></div></div>
+      <div id="p-tx" role="tabpanel" aria-labelledby="t-tx" hidden><div id="tx" class="n"></div><button class="b" id="add" type="button"><svg class="i" aria-hidden="true"><use href="#i-add"/></svg><span>Ajouter une transaction</span></button></div>
+    </section>
+  </div>
+  <section class="foot" aria-label="Sauvegarde"><h2>Sauvegarde</h2><p class="mut" id="bk"></p><div class="acts"><button class="b" id="sv" type="button"><svg class="i" aria-hidden="true"><use href="#i-cloud_upload"/></svg><span>Sauvegarder</span></button><button class="b" id="rs" type="button"><svg class="i" aria-hidden="true"><use href="#i-settings_backup_restore"/></svg><span>Restaurer</span></button><button class="b" id="wipe" type="button"><svg class="i" aria-hidden="true"><use href="#i-delete"/></svg><span>Tout effacer</span></button></div></section>
+</main>
+
+<style>
+.rl{list-style:none;margin:8px 0 16px;padding:0}
+.rl label{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.rl input{width:20px;height:20px;flex:none;accent-color:var(--acc)}
+.rl span{flex:1}.rl small{display:block;color:var(--mut);font-size:14px}.rl em{font-style:normal;color:var(--dn)}.rl b{font-weight:600}
+#rbad{color:var(--dn);font-size:14px;margin:0 0 16px}#rbad:empty{display:none}
+</style>
+<dialog id="rev" aria-labelledby="rt"><h2 id="rt">Transactions trouvées</h2>
+  <ul class="rl n" id="rl"></ul><p id="rbad" role="alert"></p>
+  <div class="acts"><button class="b k" id="rok" type="button"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Enregistrer</span></button><button class="b" id="rno" type="button"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg><span>Annuler</span></button></div>
+</dialog>
+
+<style>
+dialog{border:0;border-radius:12px;padding:24px;width:min(480px,calc(100vw - 24px));background:var(--bg);color:var(--ink);max-height:92dvh;overflow:auto}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+form label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+form input,form select{min-height:48px;width:100%;padding:0 12px;border:1px solid var(--ctl);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}
+form .acts{grid-column:1/-1;margin-top:6px}#ferr{grid-column:1/-1;margin:0;color:var(--dn);font-size:14px}#ferr:empty{display:none}
+#del{color:var(--dn);border-color:currentColor;margin-left:auto}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Transaction</h2>
+<form id="f" autocomplete="off" novalidate>
+  <label>Type<select id="fk"><option value="achat">Achat</option><option value="vente">Vente</option><option value="dividende">Dividende</option></select></label>
+  <label>Titre<input id="fs" maxlength="12" autocapitalize="characters"></label>
+  <label>Quantité<input id="fq" inputmode="decimal"></label>
+  <label>Date<input id="fd" type="date"></label>
+  <label>Prix par action<input id="fp" inputmode="decimal"></label>
+  <label>Devise du titre<select id="fc"><option value="CAD">CAD (Toronto)</option><option value="USD">USD (États-Unis)</option></select></label>
+  <label style="grid-column:1/-1">Total en $ CA<input id="fa" inputmode="decimal"></label>
+  <p id="ferr" role="alert"></p>
+  <div class="acts"><button class="b k" type="submit"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Enregistrer</span></button><button class="b" id="fx" type="button"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg><span>Fermer</span></button><button class="b" id="del" type="button"><svg class="i" aria-hidden="true"><use href="#i-delete"/></svg><span>Supprimer</span></button></div>
+</form></dialog>
+
+<dialog id="kd" aria-labelledby="kt"><h2 id="kt">Clés de données</h2>
+<p class="mut">Deux clés gratuites, gardées dans ce navigateur seulement. Un champ laissé vide garde la clé déjà enregistrée.</p>
+<form id="kf"><label style="grid-column:1/-1"><span><a href="https://finnhub.io/register" target="_blank" rel="noopener">Finnhub</a> : prix en direct</span><input id="kv" type="password" autocomplete="off"></label>
+<label style="grid-column:1/-1"><span><a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener">Alpha Vantage</a> : courbe quotidienne depuis tes achats</span><input id="ka" type="password" autocomplete="off"></label>
+<div class="acts"><button class="b k" type="submit"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Connecter</span></button><button class="b" id="kx" type="button"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg><span>Fermer</span></button></div></form></dialog>
+<script>
+{
+/* Données gardées dans ce navigateur */
+const KEY='mes-actions-v2';
+const SEED={tx:{},prices:{},hist:{}};
+let D=SEED;try{D=JSON.parse(localStorage.getItem(KEY))||SEED}catch{}
+D.hist??={};
+const L={tx:[],prices:[],hist:[]};
+const fire=c=>L[c].forEach(f=>f({docs:Object.entries(D[c]).map(([id,x])=>({id,data:()=>x}))}));
+const save=c=>{localStorage.setItem(KEY,JSON.stringify(D));fire(c)};
+window.localDb={collection:c=>({onSnapshot:f=>{L[c].push(f);fire(c)}}),doc:p=>{const[c,i]=p.split('/');return{set:async v=>{D[c][i]=v;save(c)},delete:async()=>{delete D[c][i];save(c)}}}};
+}
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(typeof v==='number')return v;let s=String(v??'').replace(/[^\d.,-]/g,'');if(s.includes('.')&&s.includes(','))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,''):s.replace(/,/g,'');return parseFloat(s.replace(',','.'))};
+const money=(v,c='CAD')=>v.toLocaleString('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2})+(c==='USD'?' $ US':' $');
+const sg=v=>(v<0?'−':'+')+money(Math.abs(v));
+const pct=v=>(v<0?'−':'+')+Math.abs(v*100).toLocaleString('fr-CA',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+const qf=v=>v.toLocaleString('fr-CA',{maximumFractionDigits:6});
+const now=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const isD=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(new Date(s+'T12:00'));
+const df=s=>isD(s)?new Date(s+'T12:00').toLocaleDateString('fr-CA',{day:'numeric',month:'short',year:'numeric'}):'—';
+const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`,TI={achat:'add_circle',vente:'do_not_disturb_on',dividende:'payments'};
+const K={achat:'Achat',vente:'Vente',dividende:'Dividende'};
+const sym=s=>String(s||'').toUpperCase().replace(/\.(TO|TRT)$/,'').replace(/[^A-Z0-9.\-]/g,'').slice(0,12);
+const pid=(s,c)=>s+'-'+c;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let sT;const say=t=>{$('msg').textContent=t||'';clearTimeout(sT);if(t&&!t.endsWith('…'))sT=setTimeout(()=>$('msg').textContent='',Math.max(5000,t.length*90))};
+/* Secteurs : valeurs connues, modifiables dans chaque position */
+const SL=['Technologie','Énergie','Finance','Santé','Industrie','Matériaux','Consommation','Communications','Services publics','Immobilier','Diversifié','Autre'];
+const SK={};for(const[n,l]of Object.entries({
+ Technologie:'AAPL MSFT NVDA AMD AVGO INTC TSM ASML MU QCOM ORCL CRM ADBE PLTR IBM SMCI ARM SHOP CSU GIB.A LSPD KXS CLS USD SMH SOXX SOXL QTUM XLK VGT TEC IONQ RGTI',
+ 'Énergie':'CCO CCJ CNQ SU ENB TRP CVE IMO TOU ARX PPL WCP XOM CVX COP XEG XLE URA URNM HURA NXE DML',
+ Finance:'RY TD BNS BMO CM NA MFC SLF POW GWO IFC BN BAM JPM BAC GS MS WFC V MA PYPL SOFI COIN HOOD XFN ZEB XLF',
+ 'Santé':'JNJ PFE MRK LLY UNH ABBV NVO MRNA XLV XHC',Industrie:'CNR CP WCN TFII CAE BBD.B AC WSP GE CAT BA LMT RTX HON DE XLI ROBO BOTZ',
+ 'Matériaux':'ABX AEM WPM FNV NTR TECK.B K FM IVN GLD XGD XLB',Consommation:'ATD L DOL MRU WN QSR MG CTC.A LULU GIL SAP CGX AMZN TSLA WMT COST KO PEP MCD NKE SBUX HD PG XLY XLP',
+ Communications:'BCE T RCI.B QBR.B CCA GOOGL GOOG META NFLX DIS SPOT XLC','Services publics':'FTS EMA H BIP.UN BEP.UN AQN CU NPI NEE XUT ZUT XLU','Immobilier':'REI.UN CAR.UN GRT.UN AP.UN VNQ XRE ZRE O PLD',
+ 'Diversifié':'XEQT VEQT VGRO XGRO VBAL XBAL VFV VOO SPY VTI ZSP XIC VCN XIU VUN XUU VT QQQ QQC XQQ ZQQ HXS HXT TQQQ UPRO VXUS XEF ZCN'}))for(const x of l.split(' '))SK[x]=n;
+let sec={},rep='t';const secOf=p=>sec[pid(p.s,p.cur)]||SK[p.s]||'À classer';
+let tot=0,opened=new Set(),tx=[],px={},db=null,ready=false,edit=null,rev=null,busy=false;
+
+function calc(){
+  const P={},sales=[];let real=0,div=0;
+  for(const t of [...tx].sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h)||(a.k==='vente')-(b.k==='vente'))){
+    if(t.k==='dividende'){div+=t.a;continue}
+    const p=P[pid(t.s,t.cur)]??={s:t.s,cur:t.cur,q:0,c:0,n:''};if(t.n)p.n=t.n;
+    if(t.k==='achat'){p.q+=t.q;p.c+=t.a}
+    else{const x=Math.min(t.q,p.q),c=p.q?p.c*x/p.q:0;real+=t.a-c;p.c-=c;p.q-=x;sales.push({t,c,g:t.a-c})}
+  }
+  const list=Object.values(P).filter(p=>p.q>1e-6);
+  const used=tx.filter(t=>t.fx).sort((a,b)=>a.d.localeCompare(b.d)).at(-1);
+  const fx=px._fx?.p||(used?used.fx/1.015:0);
+  for(const p of list){const q=px[pid(p.s,p.cur)];p.px=q;p.v=q&&(p.cur==='CAD'||fx)?p.q*q.p*(p.cur==='USD'?fx:1):null}
+  return{list,real,div,fx,sales}
+}
+function render(){
+  if(!ready)return;
+  const{list,real,div,fx,sales}=calc(),C=list.reduce((s,p)=>s+p.c,0),V=list.reduce((s,p)=>s+(p.v??p.c),0),g=V-C;
+  tot=V;document.body.classList.toggle('empty',!tx.length);
+  const f=[];if(list.length)f.push(['Investi',money(C)],['Gain non réalisé',sg(g)]);f.push(['Gain réalisé',sales.length?sg(real):money(0)]);if(div)f.push(['Dividendes',money(div)]);
+  if(fx&&list.some(p=>p.cur==='USD'))f.push(['Taux USD/CAD',fx.toLocaleString('fr-CA',{maximumFractionDigits:4})]);
+  $('facts').innerHTML=f.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
+  list.sort((a,b)=>(b.v??b.c)-(a.v??a.c));
+  const H=list.map(p=>{const d=p.v==null?null:p.v-p.c,k=pid(p.s,p.cur);return `<details class="p" data-k="${esc(k)}" ${opened.has(k)?'open':''}><summary><span><b>${esc(p.s)}</b><small data-f>${esc(p.n||qf(p.q)+(p.q<2?' action':' actions'))}</small></span><span><b data-f>${p.v==null?'—':esc(money(p.v))}</b><small data-f class="${d<0?'dn':'up'}">${d==null?'':esc(sg(d))+' ('+esc(pct(p.c?d/p.c:0))+')'}</small></span>${ic('keyboard_arrow_down')}</summary>
+    <dl><div><dt>Quantité</dt><dd data-f>${esc(qf(p.q))}</dd></div><div><dt>Part du portefeuille</dt><dd data-f>${V?Math.round((p.v??p.c)/V*100):0} %</dd></div><div><dt>Coût moyen</dt><dd data-f>${esc(money(p.c/p.q))}</dd></div><div><dt>Prix actuel</dt><dd data-f>${p.px?esc(money(p.px.p,p.cur)):'—'}</dd></div><div style="grid-column:1/-1" class="mut" data-f>${p.px?'Prix du '+esc(p.px.at&&p.px.day===now()?df(p.px.day)+', '+new Date(p.px.at).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):df(p.px.day))+(p.px.src?.startsWith('≈')?'<br>Estimé : '+esc(p.px.src.slice(2)):''):''}</div><label>Secteur<select data-sec="${esc(k)}">${(secOf(p)==='À classer'?['À classer']:[]).concat(SL).map(x=>`<option ${x===secOf(p)?'selected':''}>${x}</option>`).join('')}</select></label></dl></details>`}).join('')||'<div class="no">Aucune position ouverte.</div>',box=$('pos'),tp=document.createElement('template');tp.innerHTML=H;
+  const ks=e=>[...e.querySelectorAll('.p')].map(x=>x.dataset.k).join();
+  if(ks(box)&&ks(box)===ks(tp.content)){const A=box.querySelectorAll('[data-f]'),B=tp.content.querySelectorAll('[data-f]');A.forEach((a,i)=>{if(a.innerHTML!==B[i].innerHTML)a.innerHTML=B[i].innerHTML;if(a.className!==B[i].className)a.className=B[i].className})}else box.innerHTML=H;
+  if(!$('st').dataset.live){const dd=list.map(p=>p.px?.day).filter(isD).sort();$('st').textContent=dd.length?'Prix du '+df(dd[0]):''}
+  $('rep').hidden=!list.length;const RB={};for(const p of list){const k=rep==='t'?p.s:rep==='s'?secOf(p):p.cur==='USD'?'Dollar américain':'Dollar canadien';RB[k]=(RB[k]||0)+(p.v??p.c)}
+  $('rb').innerHTML=Object.entries(RB).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="br"><div><b>${esc(k)}</b><span><small>${esc(money(v))}</small><b>${V?(v/V*100).toLocaleString('fr-CA',{maximumFractionDigits:1}):0} %</b></span></div><i style="--s:${V?(v/V*100).toFixed(1):0}%"></i></div>`).join('');
+  const tn=v=>v<0?'dn':'up';
+  $('re').innerHTML=sales.length?`<div class="rt"><span>Gain réalisé total</span><b class="${tn(real)}">${esc(sg(real))}</b></div>`+[...sales].reverse().map(({t,c,g})=>`<div class="sl"><span><b>${esc(t.s)}</b><small>Vendu le ${esc(df(t.d))} · ${esc(qf(t.q))} × ${esc(money(t.p,t.cur))}</small><small>Reçu ${esc(money(t.a))} − coût ${esc(money(c))}</small></span><span class="${tn(g)}">${esc(sg(g))}<small>${c>0?esc(pct(g/c)):''}</small></span></div>`).join(''):'<div class="no">Aucune vente. Quand tu vends, le montant reçu moins ton coût moyen s’affiche ici.</div>';
+  if(div)$('re').innerHTML+=`<div class="sl"><span>Dividendes reçus</span><span class="up">${esc(sg(div))}</span></div>`;
+  const TH=[...tx].sort((a,b)=>(b.d+b.h).localeCompare(a.d+a.h)).map(t=>`<button class="t" type="button" data-id="${esc(t.id)}"><span class="ti ${t.k}">${ic(TI[t.k])}</span><span>${K[t.k]} · <b>${esc(t.s)}</b><small>${esc(df(t.d))}${t.k!=='dividende'?' · '+esc(qf(t.q))+' × '+esc(money(t.p,t.cur)):''}</small></span><span>${esc(money(t.a))}</span></button>`).join('')||'<div class="no">Aucune transaction.</div>';if($('tx').dataset.h!==TH){$('tx').dataset.h=TH;$('tx').innerHTML=TH}
+  draw();snap();bkup()
+}
+
+/* Progression : la valeur passée est recalculée avec les transactions et les prix gardés chaque jour */
+/* S&P 500 (FNB SPY) depuis 2020 : clôtures par semaine, puis clôture et ouverture par jour; dividendes; taux USD/CAD. Source : Alpha Vantage */
+const TB0=x=>x.split(' ').map(x=>{const[d,...p]=x.split(':');return['20'+d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4),...p.map(Number)]});
+const SPX=TB0('200103:322.41 200110:325.71 200117:331.95 200124:328.77 200131:321.73 200207:332.2 200214:337.6 200221:333.48 200228:296.26 200306:297.46 200313:269.32 200320:228.8 200327:253.42 200403:248.19 200409:278.2 200417:286.64 200424:282.97 200501:282.79 200508:292.44 200515:286.28 200522:295.44 200529:304.32 200605:319.34 200612:304.21 200619:308.64 200626:300.05 200702:312.23 200710:317.59 200717:321.72 200724:320.88 200731:326.52 200807:334.57 200814:336.84 200821:339.48 200828:350.58 200904:342.57 200911:334.06 200918:330.65 200925:328.73 201002:333.84 201009:346.85 201016:347.29 201023:345.78 201030:326.54 201106:350.16 201113:358.1 201120:355.33 201127:363.67 201204:369.85 201211:366.3 201218:369.18 201224:369 201231:373.88 210108:381.26 210115:375.7 210122:382.88 210129:370.07 210205:387.71 210212:392.64 210219:390.03 210226:380.36 210305:383.63 210312:394.06 210319:389.48 210326:395.98 210401:400.61 210409:411.49 210416:417.26 210423:416.74 210430:417.3 210507:422.12 210514:416.58 210521:414.94 210528:420.04 210604:422.6 210611:424.31 210618:414.92 210625:426.61 210702:433.72 210709:435.52 210716:431.34 210723:439.94 210730:438.51 210806:442.49 210813:445.92 210820:443.36 210827:450.25 210903:453.08 210910:445.44 210917:441.4 210924:443.91 211001:434.24 211008:437.86 211015:445.87 211022:453.12 211029:459.25 211105:468.53 211112:467.27 211119:468.89 211126:458.97 211203:453.42 211210:470.74 211217:459.87 211223:470.6 211231:474.96 220107:466.09 220114:464.72 220121:437.98 220128:441.95 220204:448.7 220211:440.46 220218:434.23 220225:437.75 220304:432.17 220311:420.07 220318:444.52 220325:452.69 220401:452.92 220408:447.57 220414:437.79 220422:426.04 220429:412 220506:411.34 220513:401.72 220520:389.63 220527:415.26 220603:410.54 220610:389.8 220617:365.86 220624:390.08 220701:381.24 220708:388.67 220715:385.13 220722:395.09 220729:411.99 220805:413.47 220812:427.1 220819:422.14 220826:405.31 220902:392.24 220909:406.6 220916:385.56 220923:367.95 220930:357.18 221007:362.79 221014:357.63 221021:374.29 221028:389.02 221104:376.35 221111:398.51 221118:396.03 221125:402.33 221202:406.91 221209:393.28 221216:383.27 221223:382.91 221230:382.43 230106:388.08 230113:398.5 230120:395.88 230127:405.68 230203:412.35 230210:408.04 230217:407.26 230224:396.38 230303:404.19 230310:385.91 230317:389.99 230324:395.75 230331:409.39 230406:409.19 230414:412.46 230421:412.2 230428:415.93 230505:412.63 230512:411.59 230519:418.62 230526:420.02 230602:427.92 230609:429.9 230616:439.46 230623:433.21 230630:443.28 230707:438.55 230714:449.28 230721:452.18 230728:456.92 230804:446.81 230811:445.65 230818:436.5 230825:439.97 230901:451.19 230908:445.52 230915:443.37 230922:430.42 230929:427.48 231006:429.54 231013:431.5 231020:421.19 231027:410.68 231103:434.69 231110:440.61 231117:450.79 231124:455.3 231201:459.1 231208:460.2 231215:469.33 231222:473.65 231229:475.31 240105:467.92 240112:476.68 240119:482.43 240126:487.41 240202:494.35 240209:501.2 240216:499.51 240223:507.85 240301:512.85 240308:511.72 240315:509.83 240322:521.21 240328:523.07 240405:518.43 240412:510.85 240419:495.16 240426:508.26 240503:511.29 240510:520.84 240517:529.45 240524:529.44 240531:527.37 240607:534.01 240614:542.78 240621:544.51 240628:544.22 240705:554.64 240712:559.99 240719:548.99 240726:544.44 240802:532.9 240809:532.99 240816:554.31 240823:562.13 240830:563.68 240906:540.36 240913:562.01 240920:568.25 240927:571.47 241004:572.98 241011:579.58 241018:584.59 241025:579.04 241101:571.04 241108:598.19 241115:585.75 241122:595.51 241129:602.55 241206:607.81 241213:604.21 241220:591.15 241227:595.01 250103:591.95 250110:580.49 250117:597.58 250124:607.97 250131:601.82 250207:600.77 250214:609.7 250221:599.94 250228:594.18 250307:575.92 250314:562.81 250321:563.98 250328:555.66 250404:505.28 250411:533.94 250417:526.41 250425:550.64 250502:566.76 250509:564.34 250516:594.2 250523:579.11 250530:589.39 250606:599.14 250613:597 250620:594.28 250627:614.91 250703:625.34 250711:623.62 250718:627.58 250725:637.1 250801:621.72 250808:637.18 250815:643.44 250822:645.31 250829:645.05 250905:647.24 250912:657.41 250919:663.7 250926:661.82 251003:669.21 251010:653.02 251017:664.39 251024:677.25 251031:682.06 251107:670.97 251114:671.93 251121:659.03 251128:683.39 251205:685.69 251212:681.76 251219:680.59 251226:690.31 260102:683.17 260109:694.07 260116:691.66 260123:689.23 260130:691.97 260206:690.62 260213:681.75 260220:689.43 260227:685.99 260306:672.38 260313:662.29 260320:648.57 260327:634.09 260402:655.83 260410:679.46 260417:710.14 260424:713.94 260501:720.65 260508:737.62 260515:739.17 260522:745.64 260529:756.48 260605:737.55 260612:741.75 260618:746.74 260626:728.99 260702:744.78 260710:754.95 260717:743.29 260724:738.93 260731:747.03:744.68 260803:757.67:749.44 260804:771.33:760.63 260805:769.79:775.85 260806:768.56:770.21 260807:773.26:771.02 260810:773.03:772.6 260811:770.56:774.53 260812:772.49:774.71 260813:777.88:774.87 260814:776.34:778.54 260817:772.67:776.18 260818:767.45:768.7 260819:769.06:770.36 260820:762.6:765.96 260821:765.72:766.05 260824:763.47:764.78 260825:765.91:766.16 260826:766.08:764.73 260827:771.1:768.5 260828:769.35:771.76 260831:767.05:767.33 260901:761.78:762.01 260902:765.16:762.45 260903:773.17:767.9 260904:770.19:772.01 260908:765.96:769.07 260909:762.4:764.08 260910:757.83:758.03 260911:764.29:764.72 260914:760.88:759 260915:757.39:760.117 260916:754.05:759.5 260917:762.6:763.15 260918:761.69:761.31 260921:773.5:766.251 260922:773.38:774.03 260923:767.81:772.79 260924:767.18:764.065 260925:771.35:768.78 260928:765.61:768.35 260929:764.2:766.83 260930:762.63:766.45 261001:763.99:764.36 261002:769.64:770.58 261005:774.83:769.69 261006:779.09:778.15 261007:777.22:775.77 261008:773.93:774.86 261009:778.57:776.24 261012:778.1:778.78 261013:778.01:777.34 261014:769.6:774.92 261015:771.79:766.25 261016:763.25:773.24 261019:766.48:767.23 261020:769.05:765.86 261021:773.09:771.17 261022:763.96:766.37 261023:759.97:759.896 261026:765.37:762.25 261027:769.66:767.34 261028:772.31:771.43 261029:769.36:768.79 261030:755.72:761.38 261102:752.1:759.45 261103:754.35:752.73 261104:766.81:762.99 261105:733:765.47 261106:735.29:734.82 261109:752.69:741.95 261110:749.92:747.94 261111:759.81:756.8 261112:757.12:753.98 261113:754.37:760.07 261116:739.95:749.66 261117:732.44:738.39 261118:730.2:733.37 261119:715.87:737.46 261120:689.81:713.56 261123:722.29:724.33 261124:718.78:715.148 261125:716.7:703.2 261127:728.32:725.86 261130:732.92:731.83 261201:739.05:735.52 261202:738.86:737.95 261203:739.18:733.1 261204:728.08:734.11 261207:721.14:724.86 261208:724.36:722.79 261209:724.75:722.22 261210:703.5:717.96 261211:705.29:702.84 261214:697.43:707.55 261215:688.57:701.15 261216:696.15:691.9 261217:719.14:704.91 261218:727.39:716.97 261221:731.48:731.53');
+const DIV=Object.fromEntries(TB0('200320:1.4056 200619:1.3662 200918:1.3392 201218:1.58 210319:1.2778 210618:1.3759 210917:1.4281 211217:1.6364 220318:1.366 220617:1.5769 220916:1.5964 221216:1.7814 230317:1.5062 230616:1.6384 230915:1.5832 231215:1.9061 240315:1.5949 240621:1.759 240920:1.7455 241220:1.9655 250321:1.6955 250620:1.7611 250919:1.8311 251219:1.9934 260320:1.797 260618:1.9035 260918:1.8888 261218:2.3365'));
+const FXD=TB0('200103:1.2997 200110:1.305 200117:1.3063 200124:1.3142 200131:1.3235 200207:1.3311 200214:1.3251 200221:1.3224 200228:1.3395 200306:1.3423 200313:1.3804 200320:1.4332 200327:1.3987 200403:1.4204 200410:1.3949 200417:1.3998 200424:1.4094 200501:1.4085 200508:1.3925 200515:1.4111 200522:1.3994 200529:1.3762 200605:1.3425 200612:1.3583 200619:1.3602 200626:1.3688 200703:1.3546 200710:1.3597 200717:1.3582 200724:1.3407 200731:1.3413 200807:1.3383 200814:1.3266 200821:1.319 200828:1.3091 200904:1.3058 200911:1.3182 200918:1.3204 200925:1.3384 201002:1.3304 201009:1.3117 201016:1.3195 201023:1.3132 201030:1.3325 201106:1.3059 201113:1.3134 201120:1.3093 201127:1.2988 201204:1.2781 201211:1.2771 201218:1.2784 201225:1.2869 210101:1.2727 210108:1.2741 210115:1.2729 210122:1.2737 210129:1.2772 210205:1.2755 210212:1.2692 210219:1.261 210226:1.2737 210305:1.2653 210312:1.2472 210319:1.25 210326:1.2569 210402:1.2573 210409:1.2526 210416:1.2505 210423:1.2473 210430:1.228 210507:1.2137 210514:1.21 210521:1.2074 210528:1.2066 210604:1.2072 210611:1.2153 210618:1.2467 210625:1.2295 210702:1.2321 210709:1.244 210716:1.2609 210723:1.2562 210730:1.247 210806:1.2546 210813:1.2512 210820:1.282 210827:1.2617 210903:1.2518 210910:1.2691 210917:1.2766 210924:1.2652 211001:1.2649 211008:1.2466 211015:1.2366 211022:1.2359 211029:1.2389 211105:1.246 211112:1.2549 211119:1.2639 211126:1.2793 211203:1.2843 211210:1.2719 211217:1.2886 211224:1.2801 211231:1.2638 220107:1.2641 220114:1.2555 220121:1.2579 220128:1.2768 220204:1.2755 220211:1.2735 220218:1.2748 220225:1.2695 220304:1.2726 220311:1.2747 220318:1.2602 220325:1.2473 220401:1.2518 220408:1.2568 220415:1.261 220422:1.2711 220429:1.2856 220506:1.2905 220513:1.2908 220520:1.2837 220527:1.2724 220603:1.2594 220610:1.2784 220617:1.3026 220624:1.2889 220701:1.2883 220708:1.2945 220715:1.3024 220722:1.2915 220729:1.2794 220805:1.293 220812:1.2772 220819:1.2992 220826:1.3034 220902:1.3124 220909:1.3024 220916:1.3262 220923:1.359 220930:1.3826 221007:1.3737 221014:1.3897 221021:1.3638 221028:1.36 221104:1.3477 221111:1.3249 221118:1.3371 221125:1.3377 221202:1.3469 221209:1.3642 221216:1.3697 221223:1.359 221230:1.3538 230106:1.344 230113:1.339 230120:1.3379 230127:1.3307 230203:1.3393 230210:1.3342 230217:1.3473 230224:1.3608 230303:1.3591 230310:1.382 230317:1.3727 230324:1.3744 230331:1.3511 230407:1.3503 230414:1.3361 230421:1.3536 230428:1.3547 230505:1.3371 230512:1.3548 230519:1.3498 230526:1.3613 230602:1.3421 230609:1.3341 230616:1.3198 230623:1.3181 230630:1.3242 230707:1.3271 230714:1.3213 230721:1.3222 230728:1.3251 230804:1.3377 230811:1.3438 230818:1.355 230825:1.3596 230901:1.3588 230908:1.3635 230915:1.3521 230922:1.3481 230929:1.3577 231006:1.3661 231013:1.3655 231020:1.3709 231027:1.387 231103:1.3659 231110:1.3797 231117:1.3718 231124:1.3634 231201:1.3491 231208:1.3578 231215:1.3377 231222:1.3264 231229:1.3246 240105:1.336 240112:1.3407 240119:1.3426 240126:1.3447 240202:1.3458 240209:1.3457 240216:1.3482 240223:1.3504 240301:1.3553 240308:1.3478 240315:1.3541 240322:1.3606 240329:1.3537 240405:1.3585 240412:1.3771 240419:1.3745 240426:1.3668 240503:1.3683 240510:1.3667 240517:1.3609 240524:1.3663 240531:1.3626 240607:1.3764 240614:1.3729 240621:1.3694 240628:1.3677 240705:1.3639 240712:1.3631 240719:1.3732 240726:1.3831 240802:1.3869 240809:1.3729 240816:1.3676 240823:1.3507 240830:1.3493 240906:1.357 240913:1.3585 240920:1.3569 240927:1.3512 241004:1.3571 241011:1.3756 241018:1.3798 241025:1.3891 241101:1.395 241108:1.3906 241115:1.4085 241122:1.3974 241129:1.4 241206:1.4154 241213:1.4229 241220:1.4372 241227:1.4406 250103:1.4442 250110:1.4418 250117:1.4476 250124:1.4342 250131:1.4524 250207:1.4288 250214:1.4179 250221:1.4223 250228:1.4464 250307:1.4367 250314:1.4369 250321:1.4349 250328:1.4317 250404:1.4218 250411:1.3864 250418:1.3846 250425:1.3853 250502:1.3814 250509:1.3937 250516:1.3965 250523:1.3737 250530:1.374 250606:1.369 250613:1.3584 250620:1.3733 250627:1.3681 250704:1.3603 250711:1.3688 250718:1.3721 250725:1.3699 250801:1.3785 250808:1.3757 250815:1.3819 250822:1.3826 250829:1.3744 250905:1.3829 250912:1.3839 250919:1.378 250926:1.3942 251003:1.3948 251010:1.4004 251017:1.402 251024:1.3995 251031:1.401 251107:1.4047 251114:1.402 251121:1.4101 251128:1.3973 251205:1.3815 251212:1.3769 251219:1.3801 251226:1.3671 260102:1.3726 260109:1.3913 260116:1.3915 260123:1.37 260130:1.3613 260206:1.3679 260213:1.3617 260220:1.3678 260227:1.3642 260306:1.3567 260313:1.3718 260320:1.3723 260327:1.3892 260403:1.3946 260410:1.3838 260417:1.3693 260424:1.3668 260501:1.3588 260508:1.3676 260515:1.3749 260522:1.382 260529:1.3795 260605:1.3933 260612:1.3989 260619:1.4152 260626:1.4194 260703:1.4198 260710:1.4153 260717:1.402 260724:1.4092 260731:1.4017 260803:1.4043 260804:1.4061 260805:1.4008 260806:1.4012 260807:1.3938 260810:1.3939 260811:1.3923 260812:1.3939 260813:1.393 260814:1.3872 260817:1.3873 260818:1.3896 260819:1.3806 260820:1.3789 260821:1.3764 260824:1.3842 260825:1.3836 260826:1.3876 260827:1.3854 260828:1.3901 260831:1.3854 260901:1.3893 260902:1.3842 260903:1.3791 260904:1.3837 260907:1.3813 260908:1.378 260909:1.3802 260910:1.383 260911:1.3869 260914:1.3898 260915:1.3916 260916:1.3988 260917:1.3988 260918:1.3987 260921:1.4032 260922:1.4061 260923:1.4099 260924:1.4134 260925:1.4141 260928:1.4171 260929:1.4188 260930:1.4228 261001:1.4219 261002:1.4247 261005:1.4257 261006:1.4206 261007:1.4254 261008:1.4225 261009:1.4254 261012:1.4282 261013:1.4214 261014:1.4236 261015:1.4183 261016:1.4137 261019:1.411 261020:1.4054 261021:1.4045 261022:1.4008 261023:1.4004 261026:1.4011 261027:1.4048 261028:1.3994 261029:1.3988 261030:1.3973 261102:1.3986 261103:1.401 261104:1.3977 261105:1.4016 261106:1.4128 261109:1.4117 261110:1.4188 261111:1.4251 261112:1.4255 261113:1.4269 261116:1.4298 261117:1.4297 261118:1.4326 261119:1.4339 261120:1.434 261123:1.4359 261124:1.4267 261125:1.4215 261126:1.4248 261127:1.4248 261130:1.4274 261201:1.4271 261202:1.4231 261203:1.4265 261204:1.4234 261207:1.4246 261208:1.4248 261209:1.4292 261210:1.4397 261211:1.4382 261214:1.4422 261215:1.4423 261216:1.4481 261217:1.444 261218:1.4423');
+let ser={},sop={},hist={},hok=false,view='',G=null,snT=null;
+const dn=s=>{const[y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const nd=n=>new Date(n*864e5).toISOString().slice(0,10);
+const y1=y=>dn(y+'-01-01');
+const PER={w1:['1 S',7,'sur 1 semaine'],m1:['1 M',30,'sur 1 mois'],m3:['3 M',91,'sur 3 mois']};
+/* Une date entière est la clôture du jour; l'ouverture est placée juste avant. xf retire les fins de semaine de l'axe */
+const OP=.5,xf=d=>{const a=d+3,w=Math.floor(a/7),r=a-w*7;return w*5+(r<=4?r:r<=6?4:r-2)};
+function series(){
+  const S={},put=(k,d,p)=>{if(p>0&&isD(d))(S[k]??=new Map()).set(dn(d),p)};
+  for(const[d,p,o]of SPX){put('_spx',d,p);if(o)S._spx.set(dn(d)-OP,o)}
+  for(const[d,p]of FXD)put('_fx',d,p);
+  for(const t of tx){if(t.k!=='dividende')put(pid(t.s,t.cur),t.d,t.p);if(t.fx)put('_fx',t.d,t.fx/1.015)}
+  for(const[d,h]of Object.entries(hist))for(const[k,p]of Object.entries(h))put(k,d,p);
+  for(const[k,o]of Object.entries(ser))if(k!=='_div')for(const d in o)put(k,d,o[d]);
+  for(const[k,o]of Object.entries(sop))for(const d in o)if(ser[k]?.[d])S[k].set(dn(d)-OP,o[d]);
+  for(const[k,q]of Object.entries(px))put(k,q.day,q.p);
+  for(const k in S)S[k]=[...S[k]].sort((a,b)=>a[0]-b[0]);
+  return S
+}
+function at(a,d){
+  if(!a?.length)return 0;if(d<=a[0][0])return a[0][1];
+  let l=0,h=a.length-1;if(d>=a[h][0])return a[h][1];
+  while(h-l>1){const m=(l+h)>>1;a[m][0]<=d?l=m:h=m}
+  return a[l][1]+(a[h][1]-a[l][1])*(d-a[l][0])/(a[h][0]-a[l][0])
+}
+/* Valeur de l'indice en dollars canadiens, dividendes réinvestis */
+function index(S){
+  const E=Object.entries({...DIV,...ser._div}).filter(([d,a])=>isD(d)&&a>0).map(([d,a])=>[dn(d)-OP,1+a/at(S._spx,dn(d)-1)]);
+  return d=>{let f=1;for(const[x,m]of E)if(x<=d)f*=m;return at(S._spx,d)*f*at(S._fx,d)}
+}
+/* Moment de l'achat dans la journée : de l'ouverture (9 h 30) à la clôture (16 h) */
+const when=t=>{const[h,m]=(t.h||'16:00').split(':').map(Number);return t.n0-OP*Math.min(1,Math.max(0,(16-h-m/60)/6.5))};
+function build(){
+  const T=tx.filter(t=>isD(t.d)).map(t=>({...t,n0:dn(t.d)})).sort((a,b)=>a.n0-b.n0||(a.k==='vente')-(b.k==='vente'));
+  if(!T.length)return null;
+  const S=series(),first=T[0].n0,end=Math.max(dn(now()),first),days=new Set([first,end]);
+  for(const t of T){days.add(t.n0);if(t.n0>first)days.add(t.n0-1)}
+  for(const d of Object.keys(hist))if(isD(d))days.add(dn(d));
+  for(const q of Object.values(px))if(isD(q.day))days.add(dn(q.day));
+  for(const k in S)for(const[d]of S[k])if(d>first&&d<end)days.add(d);
+  for(let y=+nd(first).slice(0,4)+1;y1(y)<=end;y++){days.add(y1(y));days.add(y1(y)-1)}
+  for(const k in PER){const d=end-PER[k][1];if(d>first)days.add(d)}
+  const P=[],Q={};let i=0,net=0;
+  for(const d of [...days].filter(d=>d>=first&&d<=end).sort((a,b)=>a-b)){
+    for(;i<T.length&&T[i].n0<=d;i++){const t=T[i],k=pid(t.s,t.cur);
+      if(t.k==='dividende'){net-=t.a;continue}
+      const p=Q[k]??={q:0,usd:t.cur==='USD'};
+      if(t.k==='achat'){p.q+=t.q;net+=t.a}else{p.q=Math.max(0,p.q-t.q);net-=t.a}}
+    let v=0;for(const k in Q)if(Q[k].q>1e-6)v+=Q[k].q*at(S[k],d)*(Q[k].usd?at(S._fx,d)||1:1);
+    P.push({d,v,net})
+  }
+  /* Bilan entre la clôture du jour b0 et le jour e */
+  const win=(b0,e,x)=>{
+    const a=P.findLast(p=>p.d<=b0),z=P.findLast(p=>p.d<=e),v0=a?a.v:0,n0=a?a.net:0,fs=Math.max(b0+1,first),g=z.v-v0-(z.net-n0);let base=v0;
+    for(const t of T)if(t.n0>=fs&&t.n0<=e)base+=(t.k==='achat'?t.a:-t.a)*(a?(e-t.n0+1)/(e-fs+1):t.k==='achat'?1:0);
+    return{...x,s:fs,fs,b0,e,v0,v:z.v,add:z.net-n0,g,base,r:base>0?g/base:null,start:!!a}
+  };
+  const Y=[],R={};
+  for(let y=+nd(first).slice(0,4);y<=+nd(end).slice(0,4);y++)Y.push(win(y1(y)-1,Math.min(y1(y+1)-1,end),{y,t:'en '+y}));
+  for(const k in PER){const w=win(end-PER[k][1],end,{t:PER[k][2]});if(w.start)w.s=w.b0;else w.t='depuis le '+df(nd(first));R[k]=w}
+  return{P,Y,R,T,S,first,end}
+}
+function draw(){
+  const b=ready?build():null;$('yr').hidden=!b;
+  if(!b){G=null;$('ch').innerHTML='';$('ys').innerHTML='';return}
+  const Y=b.Y;if(view!=='all'&&!PER[view]&&!Y.some(y=>String(y.y)===view))view=String(Y.at(-1).y);
+  const tabs=[...Object.keys(PER).map(k=>[k,PER[k][0]]),...[...Y].reverse().map(y=>[String(y.y),y.y]),['all','Tout']],sig=tabs.join()+view;
+  if($('yr').dataset.s!==sig){$('yr').dataset.s=sig;$('yr').innerHTML=tabs.map(([k,l])=>`<button type="button" data-y="${k}" ${PER[k]?`aria-label="${PER[k][2].slice(4)}"`:''} aria-pressed="${k===view}">${l}</button>`).join('')}
+  const cur=b.R[view]||Y.find(y=>String(y.y)===view),s=cur?cur.s:b.first,e=cur?cur.e:b.end,pts=b.P.filter(p=>p.d>=s&&p.d<=e);
+  const lz=b.P.at(-1),ag=lz.v-lz.net,buy=tx.reduce((a,t)=>a+(t.k==='achat'?t.a:0),0),pg=cur?cur.g:ag,pr=cur?cur.r:buy?ag/buy:null;
+  const per={g:pg,r:pr,t:cur?cur.t:'depuis le début'};
+  /* Même argent, mêmes dates, placé dans l'indice */
+  const ix=index(b.S);let u=cur?.start?cur.v0/ix(cur.b0):0,bi=b.T.findIndex(t=>t.n0>=(cur?cur.fs:s));if(bi<0)bi=b.T.length;
+  for(const p of pts){for(;bi<b.T.length&&b.T[bi].n0<=p.d;bi++){const t=b.T[bi];u=Math.max(0,u+(t.k==='achat'?t.a:-t.a)/ix(when(t)))}p.b=u*ix(p.d)}
+  const bb=cur?cur.base:buy;per.b=bb>0?(pts.at(-1).b-(cur?cur.v0+cur.add:lz.net))/bb:null;
+  const W=$('ch').clientWidth,H=$('ch').clientHeight;if(!W)return;
+  const vals=pts.flatMap(p=>[p.v,p.net,p.b]),hi0=Math.max(...vals),lo0=Math.min(...vals),pad=(hi0-lo0)*.05||Math.max(1,hi0*.05),lo=Math.max(Math.min(0,lo0),lo0-pad),hi=hi0+pad;
+  const ml=0,mr=0,mt=10,mb=0;
+  const sp=xf(e)-xf(s),X=d=>ml+(sp>0?(xf(d)-xf(s))/sp:.5)*(W-ml-mr),Yy=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb);
+  let o='';
+  /* Courbe monotone : passe par chaque point sans dépasser les vraies valeurs */
+  const curve=k=>{const Q=[];for(const p of pts){const x=X(p.d),y=Yy(p[k]);if(Q.length&&x-Q.at(-1)[0]<.01)Q.at(-1)[1]=y;else Q.push([x,y])}
+    const n=Q.length,h=[],m=[],t=[];for(let i=0;i<n-1;i++){h[i]=Q[i+1][0]-Q[i][0];m[i]=(Q[i+1][1]-Q[i][1])/h[i]}
+    for(let i=0;i<n;i++)t[i]=n<2?0:i===0?m[0]:i===n-1?m[n-2]:m[i-1]*m[i]<=0?0:3*(h[i-1]+h[i])/((2*h[i]+h[i-1])/m[i-1]+(h[i]+2*h[i-1])/m[i]);
+    let d='M'+Q[0].map(v=>v.toFixed(1)).join(' ');for(let i=0;i<n-1;i++){const c=h[i]/3;d+='C'+[Q[i][0]+c,Q[i][1]+t[i]*c,Q[i+1][0]-c,Q[i+1][1]-t[i+1]*c,Q[i+1][0],Q[i+1][1]].map(v=>v.toFixed(1)).join(' ')}return d};
+  const path=k=>pts.map((p,i)=>i?'H'+X(p.d).toFixed(1)+'V'+Yy(p[k]).toFixed(1):'M'+X(p.d).toFixed(1)+' '+Yy(p[k]).toFixed(1)).join('');
+  o+=`<path d="${curve('v')}L${X(e)} ${H-mb}L${X(pts[0].d)} ${H-mb}Z" fill="var(--acc)" opacity=".08"/><path d="${path('net')}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/><path d="${curve('b')}" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linejoin="round"/><path d="${curve('v')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const z=pts.at(-1);o+=`<g id="cu"><line y1="${mt}" y2="${H-mb}" stroke="var(--ink)" opacity=".35"/><circle r="5" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"/></g>`;
+  $('ch').innerHTML=o;const hv=G?.hv;G={pts,X,Yy,z,per};if(hv!=null)hover(hv);else mark(z);
+  $('ys').innerHTML=`<table><thead><tr><th>Année</th><th>Début</th><th>Ajouté</th><th>Gain</th><th>Rendement</th></tr></thead><tbody>${[...Y].reverse().map(y=>`<tr><td>${y.y}</td><td>${esc(money(y.v0))}</td><td>${esc(money(y.add))}</td><td class="${y.g<0?'dn':'up'}">${esc(sg(y.g))}</td><td class="${y.g<0?'dn':'up'}">${y.r==null?'—':esc(pct(y.r))}</td></tr>`).join('')}</tbody></table>`
+}
+function mark(p){
+  if(!G||!p)return;const g=$('cu'),x=G.X(p.d);g.children[0].setAttribute('x1',x);g.children[0].setAttribute('x2',x);g.children[1].setAttribute('cx',x);g.children[1].setAttribute('cy',G.Yy(p.v));
+  const h=G.hv!=null,q=G.per;g.style.display=h?'':'none';$('spl').lastChild.textContent='S&P 500 '+(h?money(p.b):q.b==null?'':pct(q.b));$('lbl').textContent=h?df(nd(Math.ceil(p.d)))+(p.d%1?' à l’ouverture':''):'Valeur totale';$('val').textContent=money(h?p.v:tot);
+  $('gain').className='gain n '+(h?'':q.g<0?'dn':'up');$('gain').innerHTML=h?'<span>Investi '+esc(money(p.net))+'</span>':ic(q.g<0?'trending_down':'trending_up')+esc(sg(q.g))+(q.r==null?'':' ('+esc(pct(q.r))+')')+' <span>'+q.t+'</span>'
+}
+function hover(x){G.hv=x;mark(G.pts.reduce((a,b)=>Math.abs(G.X(b.d)-x)<Math.abs(G.X(a.d)-x)?b:a))}
+const hov=e=>{if(G)hover(e.clientX-$('ch').getBoundingClientRect().left)},out=()=>{if(G){G.hv=null;mark(G.z)}};
+$('ch').addEventListener('pointermove',hov);$('ch').addEventListener('pointerdown',hov);for(const x of['pointerleave','pointerup','pointercancel'])$('ch').addEventListener(x,out);
+$('yr').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.y;draw();$('yr').querySelector('[aria-pressed=true]').focus()}};
+const chO=new ResizeObserver(()=>draw());chO.observe($('ch'));
+/* Garde les prix de chaque jour, au plus une fois par minute */
+function snap(){
+  if(!hok||!ready||snT)return;
+  snT=setTimeout(async()=>{snT=setTimeout(()=>{snT=null;snap()},60000);
+    const N={};for(const[k,q]of Object.entries(px))if(isD(q.day))(N[q.day]??={})[k]=q.p;
+    for(const d in N){const o=hist[d]||{};if(Object.keys(N[d]).some(k=>o[k]!==N[d][k])){const v={...o,...N[d]};hist[d]=v;try{await db.doc('hist/'+d).set({p:v})}catch{}}}
+  },2500)
+}
+
+/* Clôtures quotidiennes depuis le premier achat. ask(fonction, paramètres) rend la réponse JSON d'Alpha Vantage */
+function closes(j,f='4. close'){const o={},k=Object.keys(j||{}).find(k=>/Time Series/i.test(k));if(k)for(const[d,v]of Object.entries(j[k])){const p=parseFloat(v[f]);if(isD(d)&&p>0)o[d]=p}return o}
+async function past(ask,k,symb){
+  const T=tx.filter(t=>isD(t.d)&&(k[0]==='_'||pid(t.s,t.cur)===k)).map(t=>t.d).sort();if(!T.length)return null;
+  const from=nd(dn(T[0])-7),fx=k==='_fx',arg=fx?{from_symbol:'USD',to_symbol:'CAD',datatype:'json'}:{symbol:symb,datatype:'json'};
+  const J=await ask(fx?'FX_DAILY':'TIME_SERIES_DAILY',{...arg,outputsize:'compact'});let R=closes(J);const RO=fx?{}:closes(J,'1. open');const D=Object.keys(R).sort();if(!D.length)throw new Error('introuvable');
+  const old=ser[k]||{};
+  if(k!=='_spx'&&from<D[0]&&!Object.keys(old).some(d=>d<D[0])){await sleep(1300);try{R={...closes(await ask(fx?'FX_WEEKLY':'TIME_SERIES_WEEKLY',arg)),...R}}catch{}}
+  const N={...old};for(const d in R)if(d>=from)N[d]=R[d];
+  const oo=sop[k]||{},O={...oo};for(const d in RO)if(d>=from)O[d]=RO[d];
+  if(JSON.stringify([N,O])!==JSON.stringify([old,oo])){ser[k]=N;sop[k]=O;await db.doc('hist/s-'+k).set({p:N,o:O})}
+  const l=D.at(-1);return{day:l,p:R[l]}
+}
+
+/* Dividendes de SPY, versés chaque trimestre */
+async function divs(ask){
+  const L=Object.keys({...DIV,...ser._div}).sort().at(-1);if(dn(now())-dn(L)<88)return;
+  const o={};for(const x of(await ask('DIVIDENDS',{symbol:'SPY',datatype:'json'})).data||[]){const a=parseFloat(x.amount);if(isD(x.ex_dividend_date)&&x.ex_dividend_date>='2026'&&a>0)o[x.ex_dividend_date]=a}
+  if(Object.keys(o).length){ser._div=o;await db.doc('hist/s-_div').set({p:o})}
+}
+
+/* Sauvegarde : un fichier qu'on garde dans Google Drive. */
+let keysOut=()=>({}),keysIn=()=>0;
+const APP='mes-actions',LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const sigT=()=>tx.map(t=>JSON.stringify(bare(t))).sort().join('|').split('').reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7)+'';
+function pack(){
+  const h={};for(const d in hist)h[d]={p:hist[d]};for(const k in ser)h['s-'+k]={p:ser[k],o:sop[k]||{}};if(Object.keys(sec).length)h.sectors={m:sec};
+  return JSON.stringify({app:APP,version:1,date:now(),tx:Object.fromEntries(tx.map(t=>[t.id,bare(t)])),prices:px,hist:h,...keysOut()})
+}
+function saved(){LS.set('sauvegarde',JSON.stringify([now(),sigT()]));bkup()}
+function bkup(){
+  let v=null;try{v=JSON.parse(LS.get('sauvegarde'))}catch{}
+  $('bk').textContent=!v?'Aucune sauvegarde sur cet appareil.':'Dernière sauvegarde : '+df(v[0])+(v[1]!==sigT()?'. Des transactions ont changé depuis.':'.');
+}
+async function backup(){
+  if(!ready)return;const name='mes-actions-'+now()+'.txt',data=pack();
+  try{await exportFile(name,data);saved()}catch(e){if(e.name!=='AbortError'&&e.code!=='declined')say('Sauvegarde impossible : '+(e.message||e.code))}
+}
+async function restore(text){
+  let j;try{j=JSON.parse(text)}catch{return say('Ce fichier de sauvegarde est illisible.')}
+  let n=0,dup=0;const N=Object.entries(j.tx||{}).map(([id,x])=>({id:/^[\w-]{1,60}$/.test(id)?id:uid(),k:K[x.k]?x.k:'',s:sym(x.s),n:String(x.n||'').slice(0,60),d:String(x.d||''),h:/^\d\d:\d\d$/.test(x.h)?x.h:'',q:+x.q||0,p:+x.p||0,cur:x.cur==='USD'?'USD':'CAD',fx:+x.fx||0,a:+x.a||0})).filter(t=>t.k&&t.s&&isD(t.d)&&t.a>0&&(t.k==='dividende'||t.q>0&&t.p>0));
+  say('Restauration…');
+  try{
+    for(const t of N){if(tx.some(x=>x.id===t.id||same(x,t))){dup++;continue}await db.doc('tx/'+t.id).set(bare(t));n++}
+    for(const[k,q]of Object.entries(j.prices||{}))if(/^[\w.-]{1,24}$/.test(k)&&+q?.p>0&&isD(q.day)&&!(px[k]?.day>=q.day))await db.doc('prices/'+k).set({p:+q.p,day:q.day,at:+q.at||0,src:String(q.src||'').slice(0,40)});
+    const nums=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>/^[\w.-]{1,24}$/.test(k)&&+v>0).map(([k,v])=>[k,+v]));
+    for(const[k,h]of Object.entries(j.hist||{})){
+      if(isD(k)){const v={...nums(h.p),...hist[k]};if(Object.keys(v).length!==Object.keys(hist[k]||{}).length)await db.doc('hist/'+k).set({p:v})}
+      else if(/^s-[\w.-]{1,24}$/.test(k)){const i=k.slice(2),p={...nums(h.p),...ser[i]};if(Object.keys(p).length!==Object.keys(ser[i]||{}).length)await db.doc('hist/'+k).set({p,o:{...nums(h.o),...sop[i]}})}
+      else if(k==='sectors'){const m={};for(const[a,b]of Object.entries(h.m||{}))if(/^[\w.-]{1,24}$/.test(a)&&SL.includes(b))m[a]=b;if(Object.keys(m).length)await db.doc('hist/sectors').set({m:{...m,...sec}})}
+    }
+    const nk=keysIn(j.cles);
+    say(n+(n>1?' transactions restaurées':' transaction restaurée')+(dup?', '+dup+' déjà présente'+(dup>1?'s':''):'')+(nk?', '+nk+(nk>1?' clés restaurées':' clé restaurée'):'')+'.')
+  }catch(e){say('Restauration interrompue : '+(e.message||e.code))}
+}
+/* Un fichier choisi peut être une sauvegarde ou un relevé */
+async function take(files){
+  const rest=[];for(const f of files){if(/\.(txt|json)$/i.test(f.name)){const t=await f.text();if(t.slice(0,60).includes('"app":"'+APP+'"')){if(!ready)return say('Les données ne sont pas encore chargées.');await restore(t);continue}}rest.push(f)}
+  if(rest.length)read(rest)
+}
+/* Sur téléphone, le menu de partage permet de choisir Drive; ailleurs, le fichier est téléchargé */
+async function exportFile(name,data){
+  const f=new File([data],name,{type:'text/plain'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f],title:name});
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  say('Fichier téléchargé. Dépose-le dans Google Drive pour le garder.')
+}
+
+/* Lecture des relevés */
+let wk=Promise.resolve(null);
+async function ocr(file){
+  if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>no(new Error('lecteur d’images indisponible'));document.head.append(s)});
+  let w=await wk;if(!w){wk=Tesseract.createWorker('fra');w=await wk}
+  return(await w.recognize(file)).data.text
+}
+const MO={janvier:1,january:1,février:2,fevrier:2,february:2,mars:3,march:3,avril:4,april:4,mai:5,may:5,juin:6,june:6,juillet:7,july:7,août:8,aout:8,august:8,septembre:9,september:9,octobre:10,october:10,novembre:11,november:11,décembre:12,decembre:12,december:12};
+const p2=n=>String(n).padStart(2,'0');
+function dateOf(s){
+  let m=s.match(/(\d{4})-(\d\d)-(\d\d)/);if(m)return m[0];
+  m=s.match(/(\d{1,2})(?:er)?\s+([a-zéûà]+)\.?\s+(\d{4})/i);if(m&&MO[m[2].toLowerCase()])return m[3]+'-'+p2(MO[m[2].toLowerCase()])+'-'+p2(m[1]);
+  m=s.match(/([a-z]+)\.?\s+(\d{1,2}),?\s+(\d{4})/i);if(m&&MO[m[1].toLowerCase()])return m[3]+'-'+p2(MO[m[1].toLowerCase()])+'-'+p2(m[2]);
+  return''
+}
+const N='([\\d][\\d\\s.,]*)';
+/* Écran « détails de l'ordre » de l'app */
+function order(t){
+  const q=t.match(new RegExp('(?:Quantité exécutée|Filled quantity|Quantity filled)\\s*'+N+'\\s*(?:actions?|parts?|shares?|units?)\\s*[x×*]\\s*\\$?'+N+'\\s*\\$?\\s*(CAD|USD)','i'));
+  const s=t.match(/(?:Voir les détails de|View)\s+([A-Z][A-Z0-9.\-]{0,11})\b/);if(!q||!s)return[];
+  if(/annulé|cancell?ed|en attente|pending|rejeté|rejected|expiré|expired/i.test(t))return[];
+  const ex=t.slice(Math.max(0,t.search(/Exécuté le|Filled on|Executed/i))),h=ex.match(/(\d{1,2})\s*[h:]\s*(\d\d)\s*([ap]m)?/i);
+  const kind=(t.match(/Type\s+([^\n]+)/i)||[])[1]||'',a=t.match(new RegExp('(?:Coût total|Produit total|Valeur totale|Total cost|Total proceeds|Total value|Total)\\s*\\$?'+N+'\\s*\\$?\\s*CAD','i')),fx=t.match(/(?:Taux de change|Exchange rate)\s*([\d.,]+)/i);
+  let H=h?+h[1]:0;if(h?.[3])H=H%12+(/pm/i.test(h[3])?12:0);
+  return[{type:/vente|sell/i.test(kind)?'vente':'achat',symbole:s[1],date:dateOf(ex),heure:h?p2(H)+':'+h[2]:'',quantite:q[1],prix:q[2],devise:q[3].toUpperCase(),taux:fx?fx[1]:0,total_cad:a?a[1]:0}]
+}
+function csv(t){
+  const R=[];let r=[],c='',q=false;const sep=(t.split('\n')[0].match(/;/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?';':',';
+  for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===sep){r.push(c);c=''}else if(x==='\n'){r.push(c.replace(/\r$/,''));R.push(r);r=[];c=''}else c+=x}
+  if(c||r.length){r.push(c);R.push(r)}return R
+}
+/* « ABC - Nom : Bought 1.25 shares (executed at 2026-01-15), FX Rate: 1.40 » */
+const DESC=/([A-Z][A-Z0-9.]{0,11})\s+-\s+([^:\n]{2,80}?):\s*(Bought|Sold|Achat de|Vente de|Acheté|Vendu)\s+([\d.,]+)\s*(?:shares?|actions?|parts?|units?)?([^\n]*)/i;
+function trade(m,amt,d){
+  const fx=(m[5].match(/(?:FX Rate|Taux de change)\s*:?\s*([\d.]+)/i)||[])[1]||0,q=num(m[4]),a=Math.abs(num(amt));
+  return{type:/bought|achat|achet/i.test(m[3])?'achat':'vente',symbole:m[1],nom:m[2].trim(),date:dateOf(m[5])||d,quantite:q,prix:q?Math.round(a/q/(+fx||1)*1e4)/1e4:0,devise:+fx?'USD':'CAD',taux:+fx||0,total_cad:a}
+}
+function parse(t){
+  t=t.replace(/^\uFEFF/,'').replace(/[\u00a0\u202f]/g,' ');
+  const o=order(t);if(o.length)return{transactions:o,prix:[]};
+  const T=[],P=[],R=csv(t),hd=(R[0]||[]).map(x=>x.trim().toLowerCase().replace(/[\s-]+/g,'_')),ix=(...n)=>n.map(x=>hd.indexOf(x)).find(i=>i>=0)??-1;
+  const col={d:ix('transaction_date','date'),k:ix('activity_sub_type','transaction','activity_type','type'),k2:ix('activity_type'),s:ix('symbol','symbole'),n:ix('name','nom'),c:ix('currency','devise'),q:ix('quantity','quantité'),p:ix('unit_price','price','prix'),a:ix('net_cash_amount','amount','montant'),x:ix('description'),mp:ix('market_price','cours'),mc:ix('market_price_currency')};
+  if(hd.length>3&&(col.s>=0||col.x>=0)){
+    for(const r of R.slice(1)){
+      const g=k=>col[k]>=0?(r[col[k]]||'').trim():'',d=dateOf(g('d')),m=g('x').match(DESC);
+      if(m){T.push(trade(m,g('a'),d));continue}
+      if(col.mp>=0){if(g('s')&&num(g('mp'))>0)P.push({symbole:g('s'),devise:(g('mc')||'CAD').toUpperCase(),prix:g('mp'),date:''});continue}
+      const k=(g('k')+' '+g('k2')).toLowerCase(),usd=g('c').toUpperCase()==='USD',a=Math.abs(num(g('a')))||0;
+      const type=/\b(buy|achat)/.test(k)?'achat':/\b(sell|vente)/.test(k)?'vente':/\bdiv/.test(k)?'dividende':'';if(!type)continue;
+      const s=g('s')||(g('x').match(/^([A-Z][A-Z0-9.]{0,11})\s+-/)||[])[1];if(!s)continue;
+      T.push({type,symbole:s,nom:g('n'),date:d,quantite:Math.abs(num(g('q')))||0,prix:g('p'),devise:usd?'USD':'CAD',taux:0,total_cad:usd?(type==='dividende'?a*(calc().fx||0):0):a})
+    }
+  }else for(const l of t.split('\n')){const m=l.match(DESC);if(m){const a=m[5].match(/\$\s*([\d ,]+\.\d\d)/g)?.map(num).find(x=>x>0);if(a)T.push(trade(m,a,dateOf(l)))}}
+  return{transactions:T,prix:P}
+}
+async function pdfText(file){
+  if(!window.pdfjsLib)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=ok;s.onerror=()=>no(new Error('lecteur PDF indisponible'));document.head.append(s)});
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const d=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;let o='';
+  for(let i=1;i<=d.numPages;i++){const c=await(await d.getPage(i)).getTextContent();let y=null;for(const t of c.items){const ny=Math.round(t.transform[5]);o+=(y!==null&&Math.abs(ny-y)>2?'\n':' ')+t.str;y=ny}o+='\n'}
+  if(o.trim().length<40)throw new Error('PDF sans texte : envoie plutôt des captures');
+  return o
+}
+const same=(a,b)=>a.d===b.d&&a.s===b.s&&a.k===b.k&&a.cur===b.cur&&Math.abs(a.q-b.q)<.00015&&(a.k!=='dividende'||Math.abs(a.a-b.a)<.011)&&(!a.h||!b.h||a.h===b.h);
+function clean(r){
+  const T=[],Q=[];
+  for(const x of Array.isArray(r?.transactions)?r.transactions:[]){
+    const t={k:K[x.type]?x.type:'',s:sym(x.symbole),n:String(x.nom||'').slice(0,60),d:String(x.date||''),h:/^\d\d:\d\d$/.test(x.heure)?x.heure:'',q:num(x.quantite)||0,p:num(x.prix)||0,cur:x.devise==='USD'?'USD':'CAD',fx:num(x.taux)||0,a:num(x.total_cad)||0};
+    const est=t.q*t.p*(t.cur==='USD'?(t.fx||calc().fx):1);
+    if(!t.a)t.a=Math.round(est*100)/100;
+    if(!t.k||!t.s||!isD(t.d)||!(t.a>0)||(t.k!=='dividende'&&!(t.q>0&&t.p>0)))continue;
+    t.odd=t.k!=='dividende'&&est>0&&Math.abs(est-t.a)>Math.max(.05,t.a*.02);T.push(t)
+  }
+  for(const x of Array.isArray(r?.prix)?r.prix:[]){const p=num(x.prix),s=sym(x.symbole);if(s&&p>0)Q.push({s,cur:x.devise==='USD'?'USD':'CAD',p,day:isD(x.date)?x.date:now()})}
+  return{T,Q}
+}
+async function read(files){
+  if(busy||!files.length)return;if(!ready)return say('Les données ne sont pas encore chargées.');
+  busy=true;$('imp').disabled=true;const T=[],Q=[],bad=[];
+  try{
+    const imgs=files.filter(f=>f.type.startsWith('image/')),docs=files.filter(f=>!f.type.startsWith('image/')),jobs=[];
+    for(const f of imgs)jobs.push([f]);
+    for(const d of docs)jobs.push([d]);
+    for(let i=0;i<jobs.length;i++){
+      say('Lecture en cours… '+(jobs.length>1?(i+1)+' de '+jobs.length:''));const j=jobs[i];
+      try{
+        const r=parse(j[0].type.startsWith('image/')?await ocr(j[0]):/\.pdf$/i.test(j[0].name)?await pdfText(j[0]):await j[0].text());if(!r.transactions.length&&!r.prix.length)throw new Error('format non reconnu');
+        const c=clean(r);T.push(...c.T);Q.push(...c.Q)
+      }catch(e){bad.push(j.map(f=>f.name).join(', ')+' : '+(e.message||e.code));if(e.code==='not_granted'||e.code==='rate_limited')break}
+    }
+    T.forEach((t,i)=>{t.dup=tx.some(x=>same(x,t))||T.slice(0,i).some(x=>same(x,t));t.on=!t.dup});Q.forEach(q=>q.on=true);
+    if(T.length||Q.length){rev={T,Q};say('');drawRev();$('rbad').textContent=bad.length?'Non lu : '+bad.join(' ; '):''}
+    else say(bad.length?'Non lu : '+bad.join(' ; '):'Aucune transaction ni aucun prix trouvé dans ce relevé.')
+  }catch(e){say('Import impossible : '+(e.message||e.code))}
+  busy=false;$('imp').disabled=false;const W=await wk.catch(()=>null);wk=Promise.resolve(null);W?.terminate()
+}
+function cnt(){const n=[...rev.T,...rev.Q].filter(x=>x.on).length;$('rok').lastChild.textContent=n?'Enregistrer ('+n+')':'Enregistrer';$('rok').disabled=!n}
+function drawRev(){
+  const R=$('rev');if(!rev){if(R.open)R.close();return}$('rbad').textContent='';cnt();if(!R.open)R.showModal();
+  $('rl').innerHTML=rev.T.map((t,i)=>`<li><label><input type="checkbox" data-a="T" data-i="${i}" ${t.on?'checked':''}><span>${K[t.k]} · <b>${esc(t.s)}</b><small>${esc(df(t.d))}${t.k!=='dividende'?' · '+esc(qf(t.q))+' × '+esc(money(t.p,t.cur)):''}${t.dup?' · <em>déjà inscrite</em>':''}${t.odd?' · <em>total à vérifier</em>':''}</small></span><b>${esc(money(t.a))}</b></label></li>`).join('')
+   +rev.Q.map((q,i)=>`<li><label><input type="checkbox" data-a="Q" data-i="${i}" ${q.on?'checked':''}><span>Prix · <b>${esc(q.s)}</b><small>${esc(df(q.day))}</small></span><b>${esc(money(q.p,q.cur))}</b></label></li>`).join('')
+}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const bare=t=>({k:t.k,s:t.s,n:t.n||'',d:t.d,h:t.h||'',q:t.q,p:t.p,cur:t.cur,fx:t.fx||0,a:t.a});
+async function setPx(s,cur,p,day,src,force,at=Date.now()){const o=px[pid(s,cur)];if(o&&(force?o.day>day:o.day>=day))return;const v={p,day,at,src};px[pid(s,cur)]=v;await db.doc('prices/'+pid(s,cur)).set(v)}
+$('rl').addEventListener('change',e=>{const c=e.target;rev[c.dataset.a][c.dataset.i].on=c.checked;cnt()});
+$('rno').onclick=()=>{rev=null;drawRev()};$('rev').onclose=()=>{rev=null};
+$('rok').onclick=async()=>{
+  const r=rev;$('rok').disabled=true;let n=0;
+  try{
+    for(const t of r.T)if(t.on){await db.doc('tx/'+uid()).set(bare(t));t.on=false;n++;if(t.k!=='dividende')await setPx(t.s,t.cur,t.p,t.d,'relevé')}
+    for(const q of r.Q)if(q.on){await setPx(q.s,q.cur,q.p,q.day,'relevé',true);q.on=false;n++}
+    rev=null;say(n+(n>1?' éléments enregistrés.':' élément enregistré.'))
+  }catch(e){drawRev();$('rbad').textContent='Enregistrement interrompu : '+(e.message||e.code)}
+  if(!rev){$('rok').disabled=false;drawRev()}render()
+};
+$('sv').onclick=backup;$('imp').onclick=$('imp2').onclick=$('rs').onclick=$('rs2').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=[...e.target.files];e.target.value='';take(f)};
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');take([...e.dataTransfer.files])});
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length)read(f)});
+
+/* Prix en direct */
+const US={CCO:'CCJ',CNR:'CNI',T:'TU',RY:'RY',TD:'TD',BNS:'BNS',BMO:'BMO',CM:'CM',ENB:'ENB',CNQ:'CNQ',SU:'SU',SHOP:'SHOP',CP:'CP',BN:'BN',BAM:'BAM',MFC:'MFC',SLF:'SLF',TRP:'TRP',BCE:'BCE',NTR:'NTR',AEM:'AEM',WPM:'WPM',FNV:'FNV',CVE:'CVE'};
+const FXS='OANDA:USD_CAD',day=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let key='',ws=null,subs=new Set(),wait=1000,last={},tick=null,gen=0;
+try{key=localStorage.getItem('finnhub-key')||''}catch{}
+const feed=p=>p.cur==='USD'?p.s:US[p.s];
+const want=()=>[...new Set([...calc().list.map(feed).filter(Boolean),'SPY'])];
+function put(s,p,t){if(p>0&&!(last[s]?.t>t)){last[s]={p,t};tick??=setTimeout(flush,1000)}}
+async function flush(){
+  tick=null;const f=last[FXS];
+  if(f)await db.doc('prices/_fx').set({p:f.p,day:day(f.t),at:f.t});
+  const sp=last.SPY;if(sp)await db.doc('prices/_spx').set({p:sp.p,day:day(sp.t),at:sp.t});
+  const fx=px._fx?.p;
+  for(const p of calc().list){const s=feed(p),q=last[s];if(!q)continue;const cad=p.cur==='CAD';if(cad&&!fx)continue;
+    await setPx(p.s,p.cur,cad?q.p*fx:q.p,day(q.t),cad?'≈ '+s+' × change':'Finnhub',true,q.t)}
+}
+async function rates(){try{const j=await(await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=CAD')).json(),p=+j.rates?.CAD;if(p>0&&!last[FXS]&&!(px._fx?.day>j.date))await db.doc('prices/_fx').set({p,day:j.date,at:Date.now()})}catch{}}
+async function quotes(g){
+  const bad=[];
+  for(const s of want()){
+    let r;try{r=await fetch('https://finnhub.io/api/v1/quote?symbol='+encodeURIComponent(s)+'&token='+encodeURIComponent(key))}catch{return}
+    if(g!==gen)return;
+    if(r.status===401){stop();live('Clé Finnhub refusée');return}
+    if(r.status===429)return;
+    const j=r.ok?await r.json():{};if(j.c>0)put(s,+j.c,(+j.t||0)*1000||Date.now());else bad.push(s)
+  }
+  if(bad.length)say('Sans prix chez Finnhub : '+bad.join(', '))
+}
+function sync(){if(ws?.readyState!==1)return;const n=new Set([...want(),FXS]);
+  for(const s of n)if(!subs.has(s))ws.send(JSON.stringify({type:'subscribe',symbol:s}));
+  for(const s of subs)if(!n.has(s))ws.send(JSON.stringify({type:'unsubscribe',symbol:s}));subs=n}
+function live(t,on){$('st').dataset.live=on||'';$('st').className=on?'on':'';if(t)$('st').textContent=t}
+function stop(){live('Hors ligne');gen++;const w=ws;ws=null;w?.close()}
+function start(){
+  stop();if(!key||!ready)return say(key?'':!tx.length?'':'Ajoute tes clés pour recevoir les prix.');
+  const g=gen,w=ws=new WebSocket('wss://ws.finnhub.io?token='+encodeURIComponent(key));live('Connexion…');
+  w.onopen=()=>{subs=new Set();sync();wait=1000;live('En direct',1)};
+  w.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}if(m.type==='trade')for(const t of m.data||[])put(t.s,+t.p,+t.t)};
+  w.onclose=()=>{if(g!==gen)return;live('Reconnexion…');setTimeout(()=>{if(g===gen)start()},wait);wait=Math.min(wait*2,60000)};
+  quotes(g)
+}
+setInterval(()=>{if(key&&ws&&document.visibilityState==='visible')quotes(gen)},60000);
+setInterval(rates,36e5);
+/* Les clés suivent la sauvegarde; à la restauration, une clé déjà présente n'est pas remplacée */
+keysOut=()=>key||avk?{cles:{finnhub:key,alphavantage:avk}}:{};
+keysIn=c=>{const ok=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{8,80}$/.test(v);let n=0;
+  if(!avk&&ok(c?.alphavantage)){avk=c.alphavantage;LS.set('av-key',avk);n++;backfill()}
+  if(!key&&ok(c?.finnhub)){key=c.finnhub;LS.set('finnhub-key',key);n++;wait=1000;start()}
+  return n};
+$('wipe').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){localStorage.removeItem('mes-actions-v2');location.reload()}else{b.dataset.c=1;b.lastChild.textContent='Confirmer : tout effacer ?';setTimeout(()=>{delete b.dataset.c;b.lastChild.textContent='Tout effacer'},4000)}};
+$('key').onclick=()=>{$('kv').value=$('ka').value='';$('kd').showModal()};$('kx').onclick=()=>$('kd').close();
+$('kf').onsubmit=e=>{e.preventDefault();const v=$('kv').value.trim(),a=$('ka').value.trim();$('kv').value=$('ka').value='';$('kd').close();
+  if(a){avk=a;try{localStorage.setItem('av-key',a);localStorage.removeItem('av-done2')}catch{}backfill()}
+  if(v){key=v;try{localStorage.setItem('finnhub-key',v)}catch{}wait=1000;start()}};
+/* Historique quotidien : une fois par jour et par titre */
+let avk='',avb=false;try{avk=localStorage.getItem('av-key')||''}catch{}
+async function backfill(){
+  if(avb||!avk||!ready||!hok||!tx.length)return;
+  let done={};try{done=JSON.parse(localStorage.getItem('av-done2'))||{}}catch{}
+  const L=calc().list,J=[['_fx'],['_spx','SPY'],...L.map(p=>[pid(p.s,p.cur),p.s+(p.cur==='CAD'?'.TRT':''),p])].filter(j=>done[j[0]]!==now());
+  if(!J.length)return;avb=true;const bad=[];let stop='';
+  const ask=async(f,a)=>{for(let i=0;;i++){
+    let R;try{R=await fetch('https://www.alphavantage.co/query?'+new URLSearchParams({function:f,...a,apikey:avk}))}catch{throw Object.assign(new Error('Alpha Vantage injoignable'),{stop:1})}
+    const j=await R.json(),n=j.Information||j.Note;if(!n)return j;
+    if(/per day/i.test(n)&&i>0||i>2)throw Object.assign(new Error('limite Alpha Vantage atteinte (25 requêtes par jour)'),{stop:1});await sleep(2000)}};
+  try{await divs(ask)}catch{}
+  for(const[k,sy,p]of J){
+    try{const q=await past(ask,k,sy);if(q&&k==='_fx'&&!(px._fx?.day>q.day))await db.doc('prices/_fx').set({p:q.p,day:q.day,at:Date.now()});if(q&&p)await setPx(p.s,p.cur,q.p,q.day,'av',true);done[k]=now();try{localStorage.setItem('av-done2',JSON.stringify(done))}catch{}}
+    catch(e){if(e.stop){stop=e.message;break}bad.push(k.replace(/-(CAD|USD)$/,''))}
+    await sleep(1300)}
+  avb=false;say(stop?'Historique incomplet : '+stop+'.':bad.length?'Historique introuvable : '+bad.join(', '):'')
+}
+
+/* Onglets */
+$('rk').onclick=e=>{const b=e.target.closest('button');if(!b)return;rep=b.dataset.r;for(const x of $('rk').children)x.setAttribute('aria-pressed',x===b);render()};
+$('pos').addEventListener('change',async e=>{const k=e.target.dataset.sec;if(!k||e.target.value==='À classer')return;sec={...sec,[k]:e.target.value};render();try{await db.doc('hist/sectors').set({m:sec})}catch(x){say('Secteur non enregistré : '+(x.message||x.code))}});
+const TB=[...$('tabs').children];
+function tab(b,fo){for(const x of TB){const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on}if(fo)b.focus()}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab(b);if($('tabs').getBoundingClientRect().top>innerHeight*.55)$('tabs').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('tabs').onkeydown=e=>{const i=TB.indexOf(e.target),k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k&&i>=0){e.preventDefault();tab(TB[(i+k+TB.length)%TB.length],1)}};
+$('pos').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)opened[e.target.open?'add':'delete'](k)},true);
+
+/* Ajout et modification */
+const FI=['fk','fs','fq','fd','fp','fc','fa'];
+function open(t){edit=t?.id||null;$('dt').textContent=t?'Modifier la transaction':'Ajouter une transaction';
+  const s=v=>v?String(v).replace('.',','):'';
+  $('fk').value=t?.k||'achat';$('fs').value=t?.s||'';$('fq').value=s(t?.q);$('fd').value=t?.d||now();$('fp').value=s(t?.p);$('fc').value=t?.cur||'CAD';$('fa').value=s(t?.a);
+  $('del').hidden=!t;$('del').lastChild.textContent='Supprimer';$('ferr').textContent='';$('dlg').showModal()}
+$('add').onclick=$('add2').onclick=()=>open();$('fx').onclick=()=>$('dlg').close();
+$('tx').onclick=e=>{const b=e.target.closest('.t');if(b)open(tx.find(t=>t.id===b.dataset.id))};
+const auto=()=>{const q=num($('fq').value),p=num($('fp').value);if(!edit&&$('fc').value==='CAD'&&q>0&&p>0)$('fa').value=(q*p).toFixed(2).replace('.',',')};
+$('fq').oninput=$('fp').oninput=auto;
+$('f').onsubmit=async e=>{e.preventDefault();
+  const o=tx.find(t=>t.id===edit),t={...(o||{}),k:$('fk').value,s:sym($('fs').value),d:$('fd').value,q:num($('fq').value)||0,p:num($('fp').value)||0,cur:$('fc').value,a:num($('fa').value)||0};
+  if(o&&o.s!==t.s)t.n='';
+  if(!t.s||!isD(t.d)||!(t.a>0)||(t.k!=='dividende'&&!(t.q>0&&t.p>0)))return $('ferr').textContent='Remplis le titre, la date, la quantité, le prix et le total.';
+  if(t.k==='vente'){const q=tx.filter(x=>x.id!==edit&&x.s===t.s&&x.cur===t.cur&&x.d<=t.d).reduce((a,x)=>a+(x.k==='achat'?x.q:x.k==='vente'?-x.q:0),0);if(t.q>q+1e-4)return $('ferr').textContent='À cette date, tu as '+qf(Math.max(0,q))+' action de '+t.s+'. Vérifie la quantité ou ajoute l’achat manquant.'}
+  if(!db)return $('ferr').textContent='Données indisponibles.';
+  try{await db.doc('tx/'+(edit||uid())).set(bare(t));if(t.k!=='dividende')await setPx(t.s,t.cur,t.p,t.d,'saisie');$('dlg').close();say('Transaction enregistrée.')}catch(x){$('ferr').textContent='Refusé : '+(x.message||x.code)}};
+$('del').onclick=async()=>{if($('del').textContent==='Supprimer'){$('del').lastChild.textContent='Confirmer ?';return}
+  try{await db.doc('tx/'+edit).delete();$('dlg').close();say('Transaction supprimée.')}catch(x){$('ferr').textContent='Refusé : '+(x.message||x.code)}};
+
+(async()=>{
+  db=window.localDb;const tm=0,err=()=>{};
+  db.collection('prices').onSnapshot(s=>{px={};for(const d of s.docs){const x=d.data();if(+x.p>0)px[d.id]={p:+x.p,day:String(x.day||''),at:+x.at||0,src:String(x.src||'')}}render()},err);
+  db.collection('hist').onSnapshot(s=>{hist={};ser={};sop={};for(const d of s.docs)if(d.id.startsWith('s-')){const o={};for(const[k,p]of Object.entries(d.data().p||{}))if(isD(k)&&+p>0)o[k]=+p;ser[d.id.slice(2)]=o;const q={};for(const[k,p]of Object.entries(d.data().o||{}))if(isD(k)&&+p>0)q[k]=+p;sop[d.id.slice(2)]=q}else if(d.id==='sectors'){const m=d.data().m||{};sec={};for(const k in m)if(SL.includes(m[k]))sec[k]=m[k]}else if(isD(d.id)){const o={};for(const[k,p]of Object.entries(d.data().p||{}))if(+p>0)o[k]=+p;hist[d.id]=o}hok=true;if(ready)render()},()=>{});
+  db.collection('tx').onSnapshot(s=>{tx=s.docs.map(d=>{const x=d.data();return{id:d.id,k:K[x.k]?x.k:'achat',s:sym(x.s),n:String(x.n||''),d:String(x.d||''),h:String(x.h||''),q:+x.q||0,p:+x.p||0,cur:x.cur==='USD'?'USD':'CAD',fx:+x.fx||0,a:+x.a||0}});ready=true;clearTimeout(tm);render();sync();backfill()},err);
+  start();rates();backfill();
+})();
+}
+</script>
+</body>
+</html>
